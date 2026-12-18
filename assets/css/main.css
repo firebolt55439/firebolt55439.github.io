@@ -607,6 +607,10 @@ strong {
 }
 
 .timeline-detail-line {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
   font-size: 12.5px;
   line-height: 1.5;
   color: var(--text-secondary);
@@ -615,6 +619,11 @@ strong {
 .timeline-detail-label {
   color: var(--text);
   font-weight: 500;
+  white-space: nowrap;
+}
+
+.timeline-detail-body {
+  min-width: 0;
 }
 
 .timeline-org a {
@@ -1110,6 +1119,11 @@ strong {
 
   .timeline-details-caret {
     left: 0;
+  }
+
+  .timeline-detail-line {
+    grid-template-columns: 1fr;
+    gap: 1px;
   }
 
   .repo-desc {

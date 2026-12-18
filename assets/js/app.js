@@ -210,7 +210,7 @@
                 const body = Array.isArray(d.lines)
                   ? d.lines.map((line) => escapeHtml(line)).join("<br>")
                   : escapeHtml(d.text);
-                return `<div class="timeline-detail-line"><span class="timeline-detail-label">${escapeHtml(d.label)}</span> · ${body}</div>`;
+                return `<div class="timeline-detail-line"><span class="timeline-detail-label">${escapeHtml(d.label)}</span><span class="timeline-detail-body">${body}</span></div>`;
               })
               .join("")}</div>`
           : "";
