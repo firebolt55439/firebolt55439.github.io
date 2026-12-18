@@ -20,7 +20,14 @@ window.SITE_DATA = {
   },
 
   timeline: [
-    { org: "Tesla × xAI", icons: ["tesla", "xai"], role: "Autopilot Manager, Senior Staff ML Engineer", period: "2024—2026" },
+    {
+      org: "Tesla × xAI",
+      icon: "tesla",
+      partnerIcon: "xai",
+      role: "Autopilot Manager, Senior Staff ML Engineer",
+      note: "Digital Optimus · grew team 3 → 30+, shipped to 1M+ MAUs (Grok Bot) & Optimus runtime",
+      period: "2024—2026",
+    },
     { org: "Stanford AI Lab", icon: "alphaxiv", role: "Research Engineer · alphaXiv", period: "2023—2024" },
     { org: "Stanford University", icon: "stanford", role: "M.S., Computer Science", tip: "Focus: Machine Learning Systems", period: "2022—2024" },
     { org: "Berkeley SkyLab", icon: "skylab", role: "Research Assistant · Serverless Systems", period: "2020—2024" },
@@ -158,11 +165,19 @@ window.SITE_DATA = {
       url: "https://github.com/firebolt55439/language-compiler",
     },
     {
+      name: "DreamRL",
+      icon: "dreamrl",
+      description: "World-model RL agent (CNN-VAE → MDN-RNN → CMA-ES) trained on OpenAI Gym CarRacing-v0.",
+      meta: "TensorFlow / RL",
+      url: "https://github.com/callaunchpad/DreamRL",
+    },
+    {
       name: "SCE Chess",
       icon: "chess",
       description: "~2045 ELO bitboard chess engine evaluating ~2M positions/sec with alpha-beta pruning.",
       meta: "C++",
       url: "https://github.com/firebolt55439/sce-chess",
+      expandedOnly: true,
     },
     {
       name: "Symbolic Differentiator",
@@ -171,6 +186,7 @@ window.SITE_DATA = {
       meta: "Scheme / JS",
       url: "https://symbolic-differentiator.firebaseapp.com",
       codeUrl: "https://github.com/firebolt55439/symbolic-differentiator",
+      expandedOnly: true,
     },
     {
       name: "Sign-ify",
@@ -178,14 +194,6 @@ window.SITE_DATA = {
       description: "Real-time speech-to-ASL translation helping Deaf and Hard-of-Hearing students follow live lectures.",
       meta: "Accessibility / ML",
       url: "https://devpost.com/firebolt55439",
-      expandedOnly: true,
-    },
-    {
-      name: "DreamRL",
-      icon: "dreamrl",
-      description: "World-model RL agent (CNN-VAE → MDN-RNN → CMA-ES) trained on OpenAI Gym CarRacing-v0.",
-      meta: "TensorFlow / RL",
-      url: "https://github.com/callaunchpad/DreamRL",
       expandedOnly: true,
     },
   ],
@@ -208,7 +216,11 @@ window.SITE_DATA = {
     "fanfic-downloader": { hide: true },
     "sce-chess": { name: "SCE Chess" },
     "CloudyTabs": { name: "CloudyTabs" },
-    "firebolt55439.github.io": { name: "skohli.dev" },
+    "firebolt55439.github.io": {
+      name: "skohli.dev",
+      description: "Source for skohli.dev.",
+      url: "https://github.com/firebolt55439/firebolt55439.github.io",
+    },
     "Subworkers": { name: "JS Subworkers" },
     "cors-proxy-heroku": { hide: true },
     "gomovies": { name: "GoMovies!" },

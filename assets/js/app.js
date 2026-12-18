@@ -180,21 +180,26 @@
     const visible = data.timeline.filter((i) => state.timelineExpanded || !i.expandedOnly);
     let addedIdx = 0;
 
+    const renderOrg = (item) => {
+      if (item.partnerIcon && item.org.includes(" × ")) {
+        const [first, second] = item.org.split(" × ");
+        return `<span class="timeline-org timeline-org-pair"><span>${escapeHtml(first)}</span><span class="org-sep">×</span><span class="timeline-icon-inline" aria-hidden="true">${TIMELINE_ICONS[item.partnerIcon] || ""}</span><span>${escapeHtml(second)}</span></span>`;
+      }
+      return `<span class="timeline-org">${escapeHtml(item.org)}</span>`;
+    };
+
     list.innerHTML = visible
       .map((item) => {
         const isNew = Boolean(animateAdded && item.expandedOnly);
         const animAttrs = isNew
           ? ` class="timeline-row is-newly-expanded" style="--delay:${addedIdx++ * 28}ms"`
           : ` class="timeline-row"`;
-        const iconKeys = Array.isArray(item.icons) ? item.icons : item.icon ? [item.icon] : [];
-        const iconMarkup = iconKeys.map((k) => TIMELINE_ICONS[k] || "").join("");
-        const iconClass = iconKeys.length > 1 ? "timeline-icon timeline-icon-pair" : "timeline-icon";
         return `
           <div${animAttrs}>
             <div class="timeline-left">
               <span class="timeline-head">
-                <span class="${iconClass}" aria-hidden="true">${iconMarkup}</span>
-                <span class="timeline-org">${escapeHtml(item.org)}</span>
+                <span class="timeline-icon" aria-hidden="true">${TIMELINE_ICONS[item.icon] || ""}</span>
+                ${renderOrg(item)}
               </span>
               <span class="timeline-role">${
                 item.tip
@@ -203,6 +208,7 @@
               }</span>
             </div>
             <span class="timeline-period">${escapeHtml(item.period)}</span>
+            ${item.note ? `<div class="timeline-note">${escapeHtml(item.note)}</div>` : ""}
           </div>
         `;
       })
@@ -430,7 +436,7 @@
         return {
           rawName: r.name,
           name: ov.name || r.name,
-          description: r.description || ov.description || "",
+          description: ov.description || r.description || "",
           language: r.language || "Other",
           stars: Number(r.stargazers_count) || 0,
           pushedAt: r.pushed_at || "",

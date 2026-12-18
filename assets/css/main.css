@@ -501,11 +501,6 @@ strong {
   transition: color 0.15s ease;
 }
 
-.timeline-icon-pair {
-  width: auto;
-  gap: 4px;
-}
-
 .timeline-row:hover .timeline-icon {
   color: var(--text);
 }
@@ -516,6 +511,45 @@ strong {
   color: var(--text);
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.timeline-org-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.org-sep {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.timeline-icon-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+
+.timeline-icon-inline svg {
+  width: 14px;
+  height: 14px;
+}
+
+.timeline-row:hover .timeline-icon-inline {
+  color: var(--text);
+}
+
+.timeline-note {
+  grid-column: 1 / -1;
+  padding-left: 24px;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
 }
 
 .timeline-org a {
@@ -999,6 +1033,11 @@ strong {
     flex-direction: column;
     align-items: flex-start;
     gap: 1px;
+  }
+
+  .timeline-note {
+    padding-left: 0;
+    margin-top: 3px;
   }
 
   .repo-desc {
