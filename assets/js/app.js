@@ -130,7 +130,7 @@
         <a class="text-link" href="${escapeHtml(profile.githubUrl)}" target="_blank" rel="me noopener noreferrer">GitHub ↗</a>
         <a class="text-link" href="${escapeHtml(profile.linkedinUrl)}" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a>
         <a class="text-link" href="${escapeHtml(profile.scholarUrl)}" target="_blank" rel="me noopener noreferrer">Scholar ↗</a>
-        <span class="cv-note">CV available by request</span>
+        <a class="cv-note header-link" href="mailto:${escapeHtml(profile.email)}?subject=CV%20Request">CV available on request</a>
       `;
       const copyBtn = document.getElementById("copy-email-btn");
       if (copyBtn) {

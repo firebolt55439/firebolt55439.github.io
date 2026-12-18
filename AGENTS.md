@@ -27,7 +27,7 @@ Zero-build static site hosted directly on GitHub Pages (`legacy` mode from `mast
 ## Content & Privacy Rules
 
 - **Keep static HTML in sync:** When editing `profile.bio` or compact rows in `assets/js/data.js`, update the static fallback markup in `index.html` (`#bio`, `#contact-row`, `#timeline-list`, `#papers-list`, `#teaching-list`, `#recognitions-list`, `#highlights-list`) and meta/JSON-LD descriptions so crawlers and users see identical copy.
-- **No CV/Resume/Transcript links:** Never add links to PDFs; keep `CV available by request` text-only. Do not copy newer resumes into the repo, and never publish phone numbers or street addresses. (Legacy PDFs remain unlinked in `assets/`.)
+- **No CV/Resume/Transcript links:** Never add links to PDFs; keep `CV available on request` as a `mailto:` request link (never link to PDFs). Do not copy newer resumes into the repo, and never publish phone numbers or street addresses. (Legacy PDFs remain unlinked in `assets/`.)
 - **Repo exclusions:** `normalizeRepos()` in `assets/js/app.js` and `repoOverrides` in `assets/js/data.js` match case-insensitively and exclude forks, `cors-proxy-heroku`, `hackmit2021`, `audiocatcher`, and anything matching `fanfic`. Keep these excluded.
 - **Forbidden Archives curation:** Only include wholesome/funny childhood side projects in `forbiddenArchives.items` (`2012—2017`). Exclude fanfic, security-exploit scripts, and folders containing third-party/school names. Keep collapsed by default (`hidden`).
 
