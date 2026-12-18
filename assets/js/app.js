@@ -151,7 +151,11 @@
                 <span class="timeline-icon" aria-hidden="true">${TIMELINE_ICONS[item.icon] || ""}</span>
                 <span class="timeline-org">${escapeHtml(item.org)}</span>
               </span>
-              <span class="timeline-role">${escapeHtml(item.role)}</span>
+              <span class="timeline-role">${
+                item.tip
+                  ? `<span class="easter-tip" tabindex="0" role="note" aria-label="${escapeHtml(item.role)} (${escapeHtml(item.tip)})" data-tip="${escapeHtml(item.tip)}">${escapeHtml(item.role)}</span>`
+                  : escapeHtml(item.role)
+              }</span>
             </div>
             <span class="timeline-period">${escapeHtml(item.period)}</span>
           </div>
@@ -175,7 +179,11 @@
                 <span class="timeline-icon" aria-hidden="true">${TIMELINE_ICONS[item.icon] || ""}</span>
                 <span class="timeline-org">${escapeHtml(item.org)}</span>
               </span>
-              <span class="timeline-role">${escapeHtml(item.role)}</span>
+              <span class="timeline-role">${
+                item.tip
+                  ? `<span class="easter-tip" tabindex="0" role="note" aria-label="${escapeHtml(item.role)} (${escapeHtml(item.tip)})" data-tip="${escapeHtml(item.tip)}">${escapeHtml(item.role)}</span>`
+                  : escapeHtml(item.role)
+              }</span>
             </div>
             <span class="timeline-period">${escapeHtml(item.period)}</span>
           </div>
@@ -231,6 +239,7 @@
     chess: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M6.2 20.5h11.6v-2H6.2v2Zm1.5-3.2h8.8l-.6-2.4c1.3-1.2 2.1-3.1 2.1-5.2 0-3.2-2.1-5.5-5.3-5.9l-1-1.9-1.7 1.2-2.2-.4.2 1.8L5.4 8.7l1.8 2.1 2.7-.8-.4 1.6c-1.1 1-1.8 2.4-1.8 4.1v1.6Zm4.2-10.7a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7Z"/></svg>`,
     diff: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.8 5.7c1.2-1.1 2.6-1.7 4.2-1.7 3.2 0 5.3 2.5 5.3 6.8 0 5-2.6 9.2-6.7 9.2-2.7 0-4.6-1.7-4.6-4.3 0-2.8 2-5 4.8-5 2 0 3.7.9 4.7 2.4"/></svg>`,
     dreamrl: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M14.8 3.2a8.8 8.8 0 1 0 6 14.9 7.2 7.2 0 0 1-8.8-9.5 7.2 7.2 0 0 1 2.8-5.4Z"/><circle cx="17.8" cy="6.8" r="2"/></svg>`,
+    signify: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11.2V6a1.4 1.4 0 0 0-2.8 0v4.2"/><path d="M15.2 9.8V4.4a1.4 1.4 0 0 0-2.8 0v5.4"/><path d="M12.4 9.8V5.2a1.4 1.4 0 0 0-2.8 0v6.2"/><path d="M9.6 11.4V7.6a1.4 1.4 0 0 0-2.8 0v6.1a6.4 6.4 0 0 0 6.4 6.4c3 0 5.3-1.8 6.1-4.8l.9-3.2a1.4 1.4 0 0 0-2.2-1.5"/></svg>`,
   };
 
   function renderHighlights() {

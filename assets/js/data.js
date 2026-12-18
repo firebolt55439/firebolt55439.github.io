@@ -20,11 +20,11 @@ window.SITE_DATA = {
 
   timeline: [
     { org: "Tesla Autopilot", icon: "tesla", role: "Autopilot Manager, Senior Staff Autopilot ML Engineer", period: "2024—2026" },
-    { org: "Stanford University", icon: "stanford", role: "M.S., Computer Science · ML Systems", period: "2022—2024" },
+    { org: "Stanford University", icon: "stanford", role: "M.S., Computer Science", tip: "Focus: Machine Learning Systems", period: "2022—2024" },
     { org: "Tesla Autopilot", icon: "tesla", role: "Autopilot Engineer Intern", period: "2023" },
     { org: "Databricks", icon: "databricks", role: "Software Engineer Intern", period: "2023" },
     { org: "Roblox", icon: "roblox", role: "Software Engineer Intern", period: "2022" },
-    { org: "UC Berkeley", icon: "berkeley", role: "B.S., EECS · Distributed Systems, Summa Cum Laude", period: "2018—2022" },
+    { org: "UC Berkeley", icon: "berkeley", role: "B.S., Electrical Engineering & Computer Sciences, Summa Cum Laude", tip: "Focus: Distributed Systems", period: "2018—2022" },
     { org: "Citadel", icon: "citadel", role: "Software Engineer Intern", period: "2021" },
     { org: "Microsoft", icon: "microsoft", role: "Software Engineer Intern", period: "2020" },
     { org: "Lawrence Livermore National Lab", icon: "llnl", role: "Computational Scholar Intern", period: "2019" },
@@ -134,6 +134,13 @@ window.SITE_DATA = {
       meta: "Scheme / JS",
       url: "https://symbolic-differentiator.firebaseapp.com",
       codeUrl: "https://github.com/firebolt55439/symbolic-differentiator",
+    },
+    {
+      name: "Sign-ify",
+      icon: "signify",
+      description: "Real-time speech-to-ASL translation helping Deaf and Hard-of-Hearing students follow live lectures.",
+      meta: "Accessibility / ML",
+      url: "https://devpost.com/firebolt55439",
     },
     {
       name: "DreamRL",
