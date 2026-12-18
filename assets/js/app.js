@@ -505,6 +505,56 @@
     }
   }
 
+  function renderForbiddenArchives() {
+    const toggle = document.getElementById("archives-toggle");
+    const panel = document.getElementById("archives-panel");
+    const intro = document.getElementById("archives-intro");
+    const count = document.getElementById("archives-count");
+    const scroll = document.getElementById("archives-scroll");
+    const archives = data.forbiddenArchives;
+    if (!toggle || !panel || !scroll || !archives) return;
+
+    if (intro) intro.textContent = archives.intro || "";
+    const items = Array.isArray(archives.items) ? archives.items : [];
+    if (count) count.textContent = `${items.length} relics · mostly abandoned`;
+
+    scroll.innerHTML = items
+      .map(
+        (item) => `
+          <div class="archive-row">
+            <div class="archive-main">
+              <span class="archive-name">${escapeHtml(item.name)}</span>
+              <span class="archive-desc">${escapeHtml(item.description)}</span>
+            </div>
+            <span class="archive-meta">${escapeHtml(item.lang)} · ${escapeHtml(item.year)}</span>
+          </div>
+        `
+      )
+      .join("");
+
+    const icon = toggle.querySelector(".archives-toggle-icon");
+    const label = toggle.querySelector(".archives-toggle-label");
+    const setOpen = (open) => {
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      if (icon) icon.textContent = open ? "▾" : "▸";
+      if (label) {
+        label.textContent = open ? "hide forbidden archives" : "forbidden archives (2012—2017)";
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      setOpen(panel.hidden);
+    });
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("archives") === "1") setOpen(true);
+    } catch {
+      // Ignore URL parsing issues
+    }
+  }
+
   /* Interactions & keyboard shortcuts */
   function bindEvents() {
     const themeBtn = document.getElementById("theme-toggle");
@@ -556,6 +606,7 @@
     renderPapers();
     renderTeaching();
     renderHighlights();
+    renderForbiddenArchives();
     bindEvents();
     loadRepos();
   }

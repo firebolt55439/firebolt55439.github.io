@@ -163,6 +163,27 @@
           <div id="repo-list" class="list repo-list"></div>
           <p id="repo-empty" class="mono-muted empty-msg" hidden>no matching repositories</p>
         </section>
+
+        <section id="archives" class="archives-wrap">
+          <button
+            type="button"
+            class="archives-toggle"
+            id="archives-toggle"
+            aria-expanded="false"
+            aria-controls="archives-panel"
+          >
+            <span class="archives-toggle-icon" aria-hidden="true">▸</span>
+            <span class="archives-toggle-label">forbidden archives (2012—2017)</span>
+          </button>
+          <div id="archives-panel" class="archives-panel" hidden>
+            <div class="archives-head">
+              <span class="section-heading">Forbidden Archives</span>
+              <span id="archives-count" class="mono-muted"></span>
+            </div>
+            <p id="archives-intro" class="archives-intro"></p>
+            <div id="archives-scroll" class="archives-scroll" tabindex="0" aria-label="Childhood side projects archive"></div>
+          </div>
+        </section>
       </main>
 
       <footer class="site-footer">
