@@ -91,7 +91,7 @@ strong {
 /* Header */
 .site-header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 20px;
   margin-bottom: 44px;
@@ -101,16 +101,22 @@ strong {
   margin: 0;
   font-size: 15px;
   font-weight: 600;
+  line-height: 1.2;
   letter-spacing: -0.015em;
   color: var(--text);
 }
 
+.site-name a {
+  display: block;
+}
+
 .site-nav {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 18px;
   font-family: var(--font-mono);
   font-size: 12.5px;
+  line-height: 1.2;
   color: var(--text-muted);
 }
 
@@ -122,6 +128,24 @@ strong {
 .site-nav a:hover,
 .theme-btn:hover {
   color: var(--accent);
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--text-muted);
+}
+
+.theme-btn svg {
+  display: block;
+}
+
+[data-theme="dark"] .theme-btn .icon-moon,
+[data-theme="light"] .theme-btn .icon-sun {
+  display: none;
 }
 
 /* Intro */

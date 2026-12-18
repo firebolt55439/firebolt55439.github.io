@@ -72,7 +72,11 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", next === "light" ? "#f9f8f6" : "#0e0e0e");
     const btn = document.getElementById("theme-toggle");
-    if (btn) btn.textContent = next === "dark" ? "light" : "dark";
+    if (btn) {
+      const label = next === "dark" ? "Switch to light theme" : "Switch to dark theme";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    }
     if (persist) {
       try {
         localStorage.setItem(THEME_KEY, next);

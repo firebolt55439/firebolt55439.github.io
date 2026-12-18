@@ -5,7 +5,7 @@ Personal website for Sumer Kohli (`firebolt55439.github.io`), served as a zero-b
 ## Sections
 
 - **Intro** — Concise ML/systems bio with inline `alphaXiv` link, *Digital Optimus* easter-egg tooltip, contact links (`email`, `GitHub`, `LinkedIn`, `Google Scholar`), and `CV available by request`.
-- **Timeline** — Minimal reverse-chronological career and education ledger with monochrome inline SVG icons, separated Tesla full-time/internship entries, *summa cum laude* sub-line, and hover/focus tooltips for degree focus areas.
+- **Timeline** — Minimal reverse-chronological career and education ledger with monochrome inline SVG icons, separated Tesla full-time/internship entries, and hover/focus tooltips for degree focus areas (plus *summa cum laude*).
 - **Papers** — Peer-reviewed publications with `co-first` tags, verified DOI links, inline `bibtex` copy, and Google Scholar link.
 - **Teaching** — Stanford CS111 (`2023—2024`) and UC Berkeley CS61B / EECS16A/B (`2019—2022`) with links to the *Outstanding GSI ’21* and *Extraordinary Teaching ’20* awards.
 - **Selected Builds** — Curated ML, systems, and side projects with bespoke monochrome SVG icons.

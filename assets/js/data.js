@@ -155,7 +155,7 @@ window.SITE_DATA = {
     {
       name: "DreamRL",
       icon: "dreamrl",
-      description: "World-model RL agent (CNN-VAE → MDN-RNN → CMA-ES) achieving SOTA on OpenAI Gym CarRacing-v0.",
+      description: "World-model RL agent (CNN-VAE → MDN-RNN → CMA-ES) trained on OpenAI Gym CarRacing-v0.",
       meta: "TensorFlow / RL",
       url: null,
     },
