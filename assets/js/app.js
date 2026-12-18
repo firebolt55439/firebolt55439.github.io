@@ -692,20 +692,26 @@
     const runDecrypt = (el, target) => {
       if (!el) return;
       const glyphs = "░▒▓/\\_-01#";
-      const duration = 420;
+      const duration = 950;
+      const scrambleInterval = 45;
       const start = window.performance && window.performance.now ? window.performance.now() : Date.now();
+      let lastScramble = -scrambleInterval;
+      let scrambled = target.split("").map((ch) => (ch === " " ? " " : glyphs[Math.floor(Math.random() * glyphs.length)]));
       el.classList.add("is-decrypting");
       const tick = (now) => {
         const t = Math.min(1, Math.max(0, (now - start) / duration));
         const revealed = Math.floor(t * target.length);
+        if (now - lastScramble >= scrambleInterval) {
+          lastScramble = now;
+          for (let i = revealed; i < target.length; i++) {
+            if (target[i] !== " ") {
+              scrambled[i] = glyphs[Math.floor(Math.random() * glyphs.length)];
+            }
+          }
+        }
         let out = "";
         for (let i = 0; i < target.length; i++) {
-          const ch = target[i];
-          if (i < revealed || ch === " ") {
-            out += ch;
-          } else {
-            out += glyphs[Math.floor(Math.random() * glyphs.length)];
-          }
+          out += i < revealed || target[i] === " " ? target[i] : scrambled[i];
         }
         el.textContent = out;
         if (t < 1) {
@@ -745,13 +751,13 @@
                 unsealTimer = 0;
                 count.textContent = baseCountText;
                 count.classList.remove("is-unsealing");
-              }, 950);
+              }, 1450);
             }
           }
           scroll.querySelectorAll(".archive-row").forEach((row, idx) => {
             row.classList.remove("is-declassifying");
             if (idx < 8) {
-              row.style.setProperty("--delay", `${100 + idx * 38}ms`);
+              row.style.setProperty("--delay", `${140 + idx * 55}ms`);
               void row.offsetWidth;
               row.classList.add("is-declassifying");
             }

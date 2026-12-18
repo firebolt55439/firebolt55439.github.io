@@ -785,7 +785,7 @@ strong {
 }
 
 .archives-panel.is-opening .archives-scroll-wrap::before {
-  animation: archiveUnsealLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: archiveUnsealLine 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .archives-panel.is-opening .archives-intro {
@@ -793,7 +793,7 @@ strong {
 }
 
 .archive-row.is-declassifying {
-  animation: archiveDeclassify 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
+  animation: archiveDeclassify 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
 }
 
 [data-theme="light"] .archive-row.is-declassifying {
