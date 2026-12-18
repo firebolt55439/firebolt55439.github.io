@@ -161,7 +161,7 @@
                 item.tip
                   ? `<span class="easter-tip" tabindex="0" role="note" aria-label="${escapeHtml(item.role)} (${escapeHtml(item.tip)})" data-tip="${escapeHtml(item.tip)}">${escapeHtml(item.role)}</span>`
                   : escapeHtml(item.role)
-              }${item.honors ? `, <em>${escapeHtml(item.honors)}</em>` : ""}</span>
+              }${item.honors ? `<span class="timeline-honors">${escapeHtml(item.honors)}</span>` : ""}</span>
             </div>
             <span class="timeline-period">${escapeHtml(item.period)}</span>
           </div>
