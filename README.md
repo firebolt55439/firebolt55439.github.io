@@ -24,7 +24,7 @@ Personal website for Sumer Kohli (`firebolt55439.github.io`), served as a zero-b
 - `assets/css/main.css` — Single-column (`680px`) warm-neutral monochrome stylesheet with restrained amber accent (dark default, light toggle).
 - `assets/js/data.js` — Single source of truth for content, repo overrides, fallback snapshot, and Forbidden Archives.
 - `assets/js/app.js` — Rendering, SVG icon maps, live GitHub sync, clipboard actions, and shortcuts.
-- `robots.txt` / `sitemap.xml` — Search indexing rules (`robots.txt` disallows PDFs).
+- `robots.txt` / `sitemap.xml` — Search indexing rules and sitemap.
 - `AGENTS.md` — Conventions, design system rules, privacy constraints, and deploy checks for contributors/agents.
 - `.nojekyll` / `CNAME` — Static GitHub Pages configuration for `skohli.dev`.
 

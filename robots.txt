@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /assets/*.pdf
-Disallow: /*.pdf$
 
 Sitemap: https://skohli.dev/sitemap.xml
