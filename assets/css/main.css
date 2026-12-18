@@ -400,14 +400,14 @@ strong {
 
 .timeline-left {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   min-width: 0;
 }
 
 .timeline-head {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 9px;
   flex-shrink: 0;
 }
@@ -418,7 +418,6 @@ strong {
   justify-content: center;
   width: 15px;
   height: 15px;
-  transform: translateY(2.5px);
   color: var(--text-muted);
   flex-shrink: 0;
   transition: color 0.15s ease;
@@ -442,18 +441,6 @@ strong {
   color: var(--text-secondary);
   min-width: 0;
   overflow-wrap: break-word;
-}
-
-.timeline-role em {
-  font-style: italic;
-}
-
-.timeline-honors {
-  display: block;
-  margin-top: 1px;
-  font-style: italic;
-  font-size: 12px;
-  color: var(--text-muted);
 }
 
 .timeline-period {
@@ -655,13 +642,57 @@ strong {
   color: var(--text-secondary);
 }
 
+.archives-scroll-wrap {
+  position: relative;
+}
+
+.archives-scroll-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 8px;
+  bottom: 0;
+  height: 44px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--hover));
+  transition: opacity 0.18s ease;
+}
+
+.archives-scroll-wrap.is-at-bottom::after {
+  opacity: 0;
+}
+
 .archives-scroll {
   max-height: 300px;
   overflow-y: auto;
   border-top: 1px solid var(--border);
-  padding-right: 6px;
+  padding-right: 10px;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
+}
+
+.archives-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.archives-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.archives-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.archives-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.archives-scroll-hint {
+  padding: 8px 0 4px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
 }
 
 .archive-row {

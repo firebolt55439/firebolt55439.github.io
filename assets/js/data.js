@@ -25,7 +25,7 @@ window.SITE_DATA = {
     { org: "Tesla Autopilot", icon: "tesla", role: "Autopilot Engineer Intern", period: "2023" },
     { org: "Databricks", icon: "databricks", role: "Software Engineer Intern", period: "2023" },
     { org: "Roblox", icon: "roblox", role: "Software Engineer Intern", period: "2022" },
-    { org: "UC Berkeley", icon: "berkeley", role: "B.S., Electrical Engineering & Computer Sciences", honors: "summa cum laude", tip: "Focus: Distributed Systems", period: "2018—2022" },
+    { org: "UC Berkeley", icon: "berkeley", role: "B.S., Electrical Engineering & Computer Sciences", tip: "Focus: Distributed Systems · summa cum laude", period: "2018—2022" },
     { org: "Citadel", icon: "citadel", role: "Software Engineer Intern", period: "2021" },
     { org: "Microsoft", icon: "microsoft", role: "Software Engineer Intern", period: "2020" },
     { org: "Lawrence Livermore National Lab", icon: "llnl", role: "Computational Scholar Intern", period: "2019" },
