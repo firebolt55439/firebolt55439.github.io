@@ -14,7 +14,7 @@ window.SITE_DATA = {
     alphaxivUrl: "https://www.alphaxiv.org",
     bio: [
       "ML lead and researcher working on multimodal and computer-use agents, post-training RL, and ML runtimes.",
-      "Most recently led **Digital Optimus** (Tesla × xAI) and the **Optimus ML runtime** at Tesla Autopilot. Earlier, helped build **alphaXiv** at Stanford and researched systems at UC Berkeley. Outside of work, enjoys building side projects and the occasional hackathon.",
+      "Most recently led **Digital Optimus** (Tesla × xAI) and the **Optimus ML runtime** at Tesla Autopilot. Earlier, helped build **alphaXiv** at Stanford and researched systems at UC Berkeley. Outside of work, enjoys side projects and the occasional hackathon.",
     ],
     digitalOptimusTip: "née Macrohard, also known as Groktimus and Digimus",
   },
@@ -25,6 +25,7 @@ window.SITE_DATA = {
       icon: "tesla",
       partnerIcon: "xai",
       role: "Autopilot Manager, Senior Staff ML Engineer",
+      teaser: "Digital Optimus · Optimus ML runtime",
       details: [
         {
           label: "Digital Optimus",
@@ -167,11 +168,11 @@ window.SITE_DATA = {
       url: "https://doi.org/10.1145/3627703.3629556",
     },
     {
-      name: "Hare Compiler",
-      icon: "hare",
-      description: "LLVM-based optimizing compiler for a custom OOP language with C/C++ ABI compatibility and multithreading.",
-      meta: "C++ / LLVM",
-      url: "https://github.com/firebolt55439/language-compiler",
+      name: "SCE Chess",
+      icon: "chess",
+      description: "~2045 ELO bitboard chess engine evaluating ~2M positions/sec with alpha-beta pruning.",
+      meta: "C++",
+      url: "https://github.com/firebolt55439/sce-chess",
     },
     {
       name: "DreamRL",
@@ -181,17 +182,17 @@ window.SITE_DATA = {
       url: "https://github.com/callaunchpad/DreamRL",
     },
     {
-      name: "SCE Chess",
-      icon: "chess",
-      description: "~2045 ELO bitboard chess engine evaluating ~2M positions/sec with alpha-beta pruning.",
-      meta: "C++",
-      url: "https://github.com/firebolt55439/sce-chess",
+      name: "Hare Compiler",
+      icon: "hare",
+      description: "LLVM-based optimizing compiler for a custom OOP language with C/C++ ABI compatibility and multithreading.",
+      meta: "C++ / LLVM",
+      url: "https://github.com/firebolt55439/language-compiler",
       expandedOnly: true,
     },
     {
       name: "Symbolic Differentiator",
       icon: "diff",
-      description: "Instant client-side symbolic partial differentiator built in Scheme and JavaScript.",
+      description: "In-browser Scheme CAS computing higher-order mixed partial & implicit derivatives via AST constant folding and algebraic simplification.",
       meta: "Scheme / JS",
       url: "https://symbolic-differentiator.firebaseapp.com",
       codeUrl: "https://github.com/firebolt55439/symbolic-differentiator",
@@ -240,6 +241,7 @@ window.SITE_DATA = {
     "ios-fanfiction-viewer": { hide: true },
     "symbolic-differentiator": {
       name: "Symbolic Differentiator",
+      description: "In-browser Scheme CAS for higher-order mixed partial & implicit differentiation.",
       url: "https://symbolic-differentiator.firebaseapp.com",
     },
     "maze-generator": { name: "Maze Generator" },

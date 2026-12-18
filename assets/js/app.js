@@ -201,8 +201,11 @@
         const expandAttrs = hasDetails
           ? ` tabindex="0" role="button" aria-expanded="${isOpen}" data-detail-key="${escapeHtml(item.org)}"`
           : "";
+        const teaserHtml = hasDetails
+          ? `<div class="timeline-teaser"${isOpen ? " hidden" : ""}><span class="timeline-caret" aria-hidden="true">▸</span><span>${escapeHtml(item.teaser || "details")}</span></div>`
+          : "";
         const detailsHtml = hasDetails
-          ? `<div class="timeline-details"${isOpen ? "" : " hidden"}>${item.details
+          ? `<div class="timeline-details"${isOpen ? "" : " hidden"}><span class="timeline-details-caret" aria-hidden="true">▾</span>${item.details
               .map(
                 (d) =>
                   `<div class="timeline-detail-line"><span class="timeline-detail-label">${escapeHtml(d.label)}</span> · ${escapeHtml(d.text)}</div>`
@@ -222,11 +225,8 @@
                   : escapeHtml(item.role)
               }</span>
             </div>
-            <span class="timeline-period">${escapeHtml(item.period)}${
-              hasDetails
-                ? `<span class="timeline-caret" aria-hidden="true">${isOpen ? "▴" : "▾"}</span>`
-                : ""
-            }</span>
+            <span class="timeline-period">${escapeHtml(item.period)}</span>
+            ${teaserHtml}
             ${detailsHtml}
           </div>
         `;
@@ -236,12 +236,13 @@
     list.querySelectorAll("[data-detail-key]").forEach((row) => {
       const toggleRow = () => {
         const key = row.dataset.detailKey;
+        const teaserEl = row.querySelector(".timeline-teaser");
         const detailsEl = row.querySelector(".timeline-details");
-        const caretEl = row.querySelector(".timeline-caret");
         if (!key || !detailsEl) return;
         const willOpen = !state.openTimelineDetails.has(key);
         if (willOpen) {
           state.openTimelineDetails.add(key);
+          if (teaserEl) teaserEl.hidden = true;
           detailsEl.hidden = false;
           detailsEl.classList.remove("is-opening");
           void detailsEl.offsetWidth;
@@ -250,9 +251,9 @@
           state.openTimelineDetails.delete(key);
           detailsEl.hidden = true;
           detailsEl.classList.remove("is-opening");
+          if (teaserEl) teaserEl.hidden = false;
         }
         row.setAttribute("aria-expanded", String(willOpen));
-        if (caretEl) caretEl.textContent = willOpen ? "▴" : "▾";
       };
       row.addEventListener("click", (e) => {
         if (e.target && e.target.closest("a, button")) return;
