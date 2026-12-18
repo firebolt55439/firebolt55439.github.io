@@ -901,6 +901,13 @@
       timelineToggle.addEventListener("click", () => {
         const willExpand = !state.timelineExpanded;
         state.timelineExpanded = willExpand;
+        if (willExpand) {
+          (data.timeline || []).forEach((i) => {
+            if (i.details) state.openTimelineDetails.add(i.org);
+          });
+        } else {
+          state.openTimelineDetails.clear();
+        }
         renderTimeline(willExpand);
         scrollToSectionTop("timeline");
       });
@@ -968,7 +975,12 @@
   function init() {
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.get("timeline") === "all") state.timelineExpanded = true;
+      if (params.get("timeline") === "all") {
+        state.timelineExpanded = true;
+        (data.timeline || []).forEach((i) => {
+          if (i.details) state.openTimelineDetails.add(i.org);
+        });
+      }
       if (params.get("recognitions") === "all") state.recognitionsExpanded = true;
       if (params.get("projects") === "all") state.highlightsExpanded = true;
       if (params.get("details") === "1") state.openTimelineDetails.add("Tesla × xAI");

@@ -29,7 +29,7 @@ window.SITE_DATA = {
       details: [
         {
           label: "Digital Optimus",
-          text: "Grew team 3 → 30+, shipped agents to 1M+ MAUs (Grok Bot) & Tesla.",
+          text: "Grew team 3 → 30+, shipped models to 1M+ MAUs (Grok Bot) & Tesla.",
         },
         {
           label: "Optimus ML runtime",
