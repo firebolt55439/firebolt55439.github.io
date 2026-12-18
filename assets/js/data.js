@@ -13,8 +13,8 @@ window.SITE_DATA = {
     scholarUrl: "https://scholar.google.com/citations?user=7U3OrQEAAAAJ",
     alphaxivUrl: "https://www.alphaxiv.org",
     bio: [
-      "Machine learning engineer and researcher in the Bay Area working on post-training RL, multimodal agents, and low-latency ML runtimes.",
-      "Most recently led **Digital Optimus** (Tesla × xAI) and the **Optimus ML runtime** at Tesla Autopilot. Earlier, helped build **alphaXiv** at Stanford AI Lab and researched systems and program synthesis at UC Berkeley’s SkyLab and RISELab. Outside of work, I enjoy building side projects and the occasional hackathon.",
+      "ML engineer and researcher working on post-training RL, multimodal agents, and ML runtimes.",
+      "Most recently led **Digital Optimus** (Tesla × xAI) and the **Optimus ML runtime** at Tesla Autopilot. Earlier, helped build **alphaXiv** at Stanford and researched systems at UC Berkeley. Outside of work, I enjoy building side projects and the occasional hackathon.",
     ],
     digitalOptimusTip: "née Macrohard, also known as Groktimus and Digimus",
   },
