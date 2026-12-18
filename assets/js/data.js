@@ -25,7 +25,7 @@ window.SITE_DATA = {
       icon: "tesla",
       partnerIcon: "xai",
       role: "Autopilot Manager, Senior Staff ML Engineer",
-      teaser: "Digital Optimus · Optimus ML runtime",
+      teaser: "Digital Optimus (team 3 → 30+, 1M+ MAUs) · Optimus ML runtime",
       details: [
         {
           label: "Digital Optimus",
