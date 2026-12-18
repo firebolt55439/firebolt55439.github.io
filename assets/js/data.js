@@ -11,6 +11,7 @@ window.SITE_DATA = {
     githubUrl: "https://github.com/firebolt55439",
     linkedinUrl: "https://linkedin.com/in/sumerkohli",
     scholarUrl: "https://scholar.google.com/citations?user=7U3OrQEAAAAJ",
+    alphaxivUrl: "https://www.alphaxiv.org",
     bio: [
       "Machine learning engineer and researcher in the Bay Area working on post-training RL, multimodal agents, and low-latency ML runtimes.",
       "Most recently led **Digital Optimus** (Tesla × xAI) and the **Optimus ML runtime** at Tesla Autopilot. Earlier, helped build **alphaXiv** at Stanford AI Lab and researched systems and program synthesis at UC Berkeley’s SkyLab and RISELab. Outside of work, I enjoy building side projects and the occasional hackathon.",
@@ -24,17 +25,26 @@ window.SITE_DATA = {
     { org: "Tesla Autopilot", icon: "tesla", role: "Autopilot Engineer Intern", period: "2023" },
     { org: "Databricks", icon: "databricks", role: "Software Engineer Intern", period: "2023" },
     { org: "Roblox", icon: "roblox", role: "Software Engineer Intern", period: "2022" },
-    { org: "UC Berkeley", icon: "berkeley", role: "B.S., Electrical Engineering & Computer Sciences, Summa Cum Laude", tip: "Focus: Distributed Systems", period: "2018—2022" },
+    { org: "UC Berkeley", icon: "berkeley", role: "B.S., Electrical Engineering & Computer Sciences", honors: "summa cum laude", tip: "Focus: Distributed Systems", period: "2018—2022" },
     { org: "Citadel", icon: "citadel", role: "Software Engineer Intern", period: "2021" },
     { org: "Microsoft", icon: "microsoft", role: "Software Engineer Intern", period: "2020" },
     { org: "Lawrence Livermore National Lab", icon: "llnl", role: "Computational Scholar Intern", period: "2019" },
     { org: "Nutanix", icon: "nutanix", role: "Software Engineer Intern", period: "2015, 2017" },
   ],
 
-  teachingNote: "Outstanding GSI ’21 · Extraordinary Teaching ’20",
+  teachingAwards: [
+    {
+      label: "Outstanding GSI ’21",
+      url: "https://gsi.berkeley.edu/programs-services/award-programs/ogsi/ogsi-2021/",
+    },
+    {
+      label: "Extraordinary Teaching ’20",
+      url: "https://engineering.berkeley.edu/news/2021/04/berkeley-engineers-win-extraordinary-teaching-in-extraordinary-times-awards/",
+    },
+  ],
 
   teaching: [
-    { org: "Stanford CS111", icon: "stanford", role: "Operating Systems Principles · Graduate Course Assistant", period: "2024" },
+    { org: "Stanford CS111", icon: "stanford", role: "Operating Systems Principles · Graduate Course Assistant", period: "2023—2024" },
     { org: "UC Berkeley CS61B", icon: "berkeley", role: "Data Structures · Teaching Assistant", period: "2021—2022" },
     { org: "UC Berkeley EECS16A/B", icon: "berkeley", role: "Information Devices & Systems · Teaching Assistant", period: "2019—2020" },
   ],

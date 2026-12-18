@@ -83,7 +83,7 @@ strong {
 /* Single-column container */
 .page {
   width: 100%;
-  max-width: 680px;
+  max-width: 704px;
   margin: 0 auto;
   padding: 72px 24px 64px;
 }
@@ -195,10 +195,18 @@ strong {
 /* Subtle easter-egg tooltip */
 .easter-tip {
   position: relative;
-  display: inline-block;
+  display: inline;
   border-bottom: 1px dotted var(--text-muted);
   cursor: help;
   transition: border-color 0.15s ease;
+}
+
+.bio-link strong {
+  transition: color 0.15s ease;
+}
+
+.bio-link:hover strong {
+  color: var(--accent);
 }
 
 .easter-tip:hover,
@@ -428,9 +436,15 @@ strong {
 }
 
 .timeline-role {
-  font-size: 13.5px;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--text-secondary);
   min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.timeline-role em {
+  font-style: italic;
 }
 
 .timeline-period {

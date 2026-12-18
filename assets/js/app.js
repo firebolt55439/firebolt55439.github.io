@@ -103,6 +103,12 @@
               `<span class="easter-tip" tabindex="0" role="note" aria-label="Digital Optimus (${escapeHtml(tipText)})" data-tip="${escapeHtml(tipText)}"><strong>Digital Optimus</strong></span>`
             );
           }
+          if (profile.alphaxivUrl) {
+            html = html.replace(
+              "<strong>alphaXiv</strong>",
+              `<a class="text-link bio-link" href="${escapeHtml(profile.alphaxivUrl)}" target="_blank" rel="noopener noreferrer"><strong>alphaXiv</strong></a>`
+            );
+          }
           return `<p>${html}</p>`;
         })
         .join("");
@@ -155,7 +161,7 @@
                 item.tip
                   ? `<span class="easter-tip" tabindex="0" role="note" aria-label="${escapeHtml(item.role)} (${escapeHtml(item.tip)})" data-tip="${escapeHtml(item.tip)}">${escapeHtml(item.role)}</span>`
                   : escapeHtml(item.role)
-              }</span>
+              }${item.honors ? `, <em>${escapeHtml(item.honors)}</em>` : ""}</span>
             </div>
             <span class="timeline-period">${escapeHtml(item.period)}</span>
           </div>
@@ -167,7 +173,14 @@
   function renderTeaching() {
     const list = document.getElementById("teaching-list");
     const note = document.getElementById("teaching-note");
-    if (note && data.teachingNote) note.textContent = data.teachingNote;
+    if (note && Array.isArray(data.teachingAwards)) {
+      note.innerHTML = data.teachingAwards
+        .map(
+          (a) =>
+            `<a class="header-link" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.label)} ↗</a>`
+        )
+        .join(" · ");
+    }
     if (!list || !data.teaching) return;
 
     list.innerHTML = data.teaching
@@ -179,11 +192,7 @@
                 <span class="timeline-icon" aria-hidden="true">${TIMELINE_ICONS[item.icon] || ""}</span>
                 <span class="timeline-org">${escapeHtml(item.org)}</span>
               </span>
-              <span class="timeline-role">${
-                item.tip
-                  ? `<span class="easter-tip" tabindex="0" role="note" aria-label="${escapeHtml(item.role)} (${escapeHtml(item.tip)})" data-tip="${escapeHtml(item.tip)}">${escapeHtml(item.role)}</span>`
-                  : escapeHtml(item.role)
-              }</span>
+              <span class="timeline-role">${escapeHtml(item.role)}</span>
             </div>
             <span class="timeline-period">${escapeHtml(item.period)}</span>
           </div>
