@@ -25,11 +25,11 @@ window.SITE_DATA = {
       icon: "tesla",
       partnerIcon: "xai",
       role: "Autopilot Manager, Senior Staff ML Engineer",
-      teaser: "Digital Optimus (team 3 → 30+, 1M+ MAUs) · Optimus ML runtime",
+      teaser: "Digital Optimus (team 3 → 30+, 1M+ MAUs, ML/RL/data) · Optimus ML runtime",
       details: [
         {
           label: "Digital Optimus",
-          text: "Grew team 3 → 30+, shipped models to 1M+ MAUs (Grok Bot) & Tesla.",
+          text: "Led post-training, RL, and data for the computer-use agent. Grew team 3 → 30+, shipped models to 1M+ MAUs (Grok Bot) & Tesla.",
         },
         {
           label: "Optimus ML runtime",
