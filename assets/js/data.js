@@ -177,7 +177,7 @@ window.SITE_DATA = {
     {
       name: "Symbolic Differentiator",
       icon: "diff",
-      description: "In-browser Scheme CAS computing higher-order mixed partial & implicit derivatives via AST constant folding and algebraic simplification.",
+      description: "In-browser Scheme CAS for higher-order partial & implicit derivatives with AST simplification.",
       meta: "Scheme / JS",
       url: "https://symbolic-differentiator.firebaseapp.com",
       codeUrl: "https://github.com/firebolt55439/symbolic-differentiator",
@@ -240,7 +240,7 @@ window.SITE_DATA = {
     "ios-fanfiction-viewer": { hide: true },
     "symbolic-differentiator": {
       name: "Symbolic Differentiator",
-      description: "In-browser Scheme CAS for higher-order mixed partial & implicit differentiation.",
+      description: "In-browser Scheme CAS for higher-order partial & implicit derivatives with AST simplification.",
       url: "https://symbolic-differentiator.firebaseapp.com",
     },
     "maze-generator": { name: "Maze Generator" },
