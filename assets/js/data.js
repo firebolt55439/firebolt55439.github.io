@@ -233,7 +233,7 @@ window.SITE_DATA = {
       description: "Source for skohli.dev.",
       language: "HTML",
       stargazers_count: 0,
-      pushed_at: "2026-12-18T21:38:50Z",
+      pushed_at: "2026-12-18T22:25:31Z",
       html_url: "https://github.com/firebolt55439/firebolt55439.github.io",
       homepage: "https://skohli.dev",
       has_pages: false,

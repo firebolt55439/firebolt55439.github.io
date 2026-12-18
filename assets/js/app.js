@@ -538,11 +538,49 @@
       .join("");
   }
 
+  function formatTimeAgo(isoString) {
+    const ms = Date.parse(isoString);
+    if (!Number.isFinite(ms)) return "";
+    const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+    if (diffSec < 45) return "just now";
+    if (diffSec < 90) return "a minute ago";
+    const diffMin = Math.round(diffSec / 60);
+    if (diffSec < 45 * 60) return `${diffMin} minutes ago`;
+    if (diffSec < 90 * 60) return "an hour ago";
+    const diffHr = Math.round(diffSec / 3600);
+    if (diffSec < 22 * 3600) return `${diffHr} hours ago`;
+    if (diffSec < 36 * 3600) return "a day ago";
+    const diffDay = Math.round(diffSec / 86400);
+    if (diffSec < 26 * 86400) return `${diffDay} days ago`;
+    if (diffSec < 45 * 86400) return "a month ago";
+    const diffMo = Math.round(diffSec / (30 * 86400));
+    if (diffSec < 320 * 86400) return `${diffMo} months ago`;
+    if (diffSec < 548 * 86400) return "a year ago";
+    return `${Math.round(diffSec / (365 * 86400))} years ago`;
+  }
+
+  function updateSiteTimestamp(rawList) {
+    const el = document.getElementById("site-updated");
+    if (!el) return;
+    const findSiteRepo = (list) =>
+      (Array.isArray(list) ? list : []).find(
+        (r) => r && r.name && r.name.toLowerCase() === "firebolt55439.github.io"
+      );
+    const repo = findSiteRepo(rawList) || findSiteRepo(data.fallbackRepos);
+    const pushedAt = repo && repo.pushed_at;
+    const rel = pushedAt ? formatTimeAgo(pushedAt) : "";
+    if (!rel) return;
+    el.textContent = ` · updated ${rel}`;
+    const exact = new Date(Date.parse(pushedAt)).toUTCString();
+    el.setAttribute("title", exact);
+  }
+
   async function loadRepos() {
     const statusEl = document.getElementById("repo-status");
     const apply = (raw, label) => {
       state.repos = normalizeRepos(raw);
       if (statusEl) statusEl.textContent = label;
+      updateSiteTimestamp(raw);
       renderLangTabs();
       renderRepoList();
     };
