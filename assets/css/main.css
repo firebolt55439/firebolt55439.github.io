@@ -292,6 +292,36 @@ strong {
   color: var(--accent);
 }
 
+.expand-toggle {
+  color: var(--text-secondary);
+  border-bottom: 1px dotted var(--text-muted);
+  padding-bottom: 1px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.expand-toggle:hover,
+.expand-toggle:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.expand-count {
+  color: var(--accent);
+}
+
+.expand-caret {
+  display: inline-block;
+  margin-left: 2px;
+  font-size: 10px;
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+
+.expand-toggle:hover .expand-caret,
+.expand-toggle:focus-visible .expand-caret {
+  color: var(--accent);
+}
+
 .section-heading {
   margin: 0 0 14px;
   font-family: var(--font-mono);

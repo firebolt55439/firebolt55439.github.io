@@ -168,7 +168,9 @@
 
     const extraCount = data.timeline.filter((i) => i.expandedOnly).length;
     if (toggle) {
-      toggle.textContent = state.timelineExpanded ? "compact" : `expand (+${extraCount})`;
+      toggle.innerHTML = state.timelineExpanded
+        ? `compact <span class="expand-caret" aria-hidden="true">▴</span>`
+        : `expand <span class="expand-count">+${extraCount}</span> <span class="expand-caret" aria-hidden="true">▾</span>`;
       toggle.setAttribute("aria-expanded", String(state.timelineExpanded));
     }
 
@@ -239,7 +241,9 @@
 
     const extraCount = data.recognitions.filter((i) => i.expandedOnly).length;
     if (toggle) {
-      toggle.textContent = state.recognitionsExpanded ? "compact" : `expand (+${extraCount})`;
+      toggle.innerHTML = state.recognitionsExpanded
+        ? `compact <span class="expand-caret" aria-hidden="true">▴</span>`
+        : `expand <span class="expand-count">+${extraCount}</span> <span class="expand-caret" aria-hidden="true">▾</span>`;
       toggle.setAttribute("aria-expanded", String(state.recognitionsExpanded));
     }
 
@@ -685,7 +689,26 @@
             }
           });
         }
-        window.requestAnimationFrame(updateScrollCue);
+        window.requestAnimationFrame(() => {
+          updateScrollCue();
+          if (animate) {
+            const section = document.getElementById("archives") || panel;
+            const sectionRect = section.getBoundingClientRect();
+            const panelRect = panel.getBoundingClientRect();
+            const bottomGap = 36;
+            const topGap = 24;
+            if (panelRect.bottom > window.innerHeight - bottomGap) {
+              const needed = panelRect.bottom - (window.innerHeight - bottomGap);
+              const maxScroll = Math.max(0, sectionRect.top - topGap);
+              const delta = Math.min(needed, maxScroll);
+              if (delta > 0) {
+                const prefersReduced =
+                  window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                window.scrollBy({ top: delta, behavior: prefersReduced ? "auto" : "smooth" });
+              }
+            }
+          }
+        });
       }
     };
 
