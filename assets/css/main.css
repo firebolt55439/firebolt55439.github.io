@@ -471,7 +471,8 @@ strong {
   }
 }
 
-.timeline-row.is-newly-expanded {
+.timeline-row.is-newly-expanded,
+.row.is-newly-expanded {
   animation: timelineReveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
 }
 

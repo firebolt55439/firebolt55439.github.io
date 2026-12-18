@@ -14,6 +14,7 @@
     query: "",
     timelineExpanded: false,
     recognitionsExpanded: false,
+    highlightsExpanded: false,
   };
 
   function escapeHtml(value) {
@@ -339,14 +340,30 @@
     signify: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11.2V6a1.4 1.4 0 0 0-2.8 0v4.2"/><path d="M15.2 9.8V4.4a1.4 1.4 0 0 0-2.8 0v5.4"/><path d="M12.4 9.8V5.2a1.4 1.4 0 0 0-2.8 0v6.2"/><path d="M9.6 11.4V7.6a1.4 1.4 0 0 0-2.8 0v6.1a6.4 6.4 0 0 0 6.4 6.4c3 0 5.3-1.8 6.1-4.8l.9-3.2a1.4 1.4 0 0 0-2.2-1.5"/></svg>`,
   };
 
-  function renderHighlights() {
+  function renderHighlights(animateAdded) {
     const list = document.getElementById("highlights-list");
-    if (!list) return;
+    const toggle = document.getElementById("highlights-toggle");
+    if (!list || !data.highlights) return;
 
-    list.innerHTML = data.highlights
-      .map(
-        (item) => `
-          <div class="row">
+    const extraCount = data.highlights.filter((i) => i.expandedOnly).length;
+    if (toggle) {
+      toggle.innerHTML = state.highlightsExpanded
+        ? `compact <span class="expand-caret" aria-hidden="true">▴</span>`
+        : `expand <span class="expand-count">+${extraCount}</span> <span class="expand-caret" aria-hidden="true">▾</span>`;
+      toggle.setAttribute("aria-expanded", String(state.highlightsExpanded));
+    }
+
+    const visible = data.highlights.filter((i) => state.highlightsExpanded || !i.expandedOnly);
+    let addedIdx = 0;
+
+    list.innerHTML = visible
+      .map((item) => {
+        const isNew = Boolean(animateAdded && item.expandedOnly);
+        const animAttrs = isNew
+          ? ` class="row is-newly-expanded" style="--delay:${addedIdx++ * 36}ms"`
+          : ` class="row"`;
+        return `
+          <div${animAttrs}>
             <div class="row-main build-main">
               <span class="build-icon" aria-hidden="true">${BUILD_ICONS[item.icon] || ""}</span>
               <div class="build-body">
@@ -371,8 +388,8 @@
               }
             </div>
           </div>
-        `
-      )
+        `;
+      })
       .join("");
   }
 
@@ -820,6 +837,15 @@
       });
     }
 
+    const highlightsToggle = document.getElementById("highlights-toggle");
+    if (highlightsToggle) {
+      highlightsToggle.addEventListener("click", () => {
+        const willExpand = !state.highlightsExpanded;
+        state.highlightsExpanded = willExpand;
+        renderHighlights(willExpand);
+      });
+    }
+
     const filterInput = document.getElementById("repo-filter");
     if (filterInput) {
       filterInput.addEventListener("input", (e) => {
@@ -864,6 +890,7 @@
       const params = new URLSearchParams(window.location.search);
       if (params.get("timeline") === "all") state.timelineExpanded = true;
       if (params.get("recognitions") === "all") state.recognitionsExpanded = true;
+      if (params.get("projects") === "all") state.highlightsExpanded = true;
     } catch {
       // Ignore URL parsing issues
     }

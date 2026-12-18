@@ -37,7 +37,7 @@ Zero-build static site hosted directly on GitHub Pages (`legacy` mode from `mast
 python3 -m http.server 8000
 ```
 
-- Query params: `?theme=light` / `?theme=dark` (theme override), `?timeline=all` / `?recognitions=all` (expand optional rows), `?archives=1` (opens Forbidden Archives drawer for inspection).
+- Query params: `?theme=light` / `?theme=dark` (theme override), `?timeline=all` / `?recognitions=all` / `?projects=all` (expand optional rows), `?archives=1` (opens Forbidden Archives drawer for inspection).
 - Validate JSON-LD in `index.html` (`json.loads`) and `sitemap.xml` (`ElementTree`) after SEO edits.
 - Visually check changes across desktop (`1440px`), tablet (`720px`), and mobile (`520px`) in headless Chrome (`file://.../index.html` works offline using `fallbackRepos`), verifying zero horizontal overflow and no unintended blue hex values.
 
