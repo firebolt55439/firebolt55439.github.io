@@ -586,7 +586,7 @@ strong {
   padding: 5px 0 2px 24px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .timeline-details-caret {

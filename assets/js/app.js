@@ -206,10 +206,12 @@
           : "";
         const detailsHtml = hasDetails
           ? `<div class="timeline-details"${isOpen ? "" : " hidden"}><span class="timeline-details-caret" aria-hidden="true">▾</span>${item.details
-              .map(
-                (d) =>
-                  `<div class="timeline-detail-line"><span class="timeline-detail-label">${escapeHtml(d.label)}</span> · ${escapeHtml(d.text)}</div>`
-              )
+              .map((d) => {
+                const body = Array.isArray(d.lines)
+                  ? d.lines.map((line) => escapeHtml(line)).join("<br>")
+                  : escapeHtml(d.text);
+                return `<div class="timeline-detail-line"><span class="timeline-detail-label">${escapeHtml(d.label)}</span> · ${body}</div>`;
+              })
               .join("")}</div>`
           : "";
         return `
