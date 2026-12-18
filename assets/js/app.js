@@ -116,6 +116,7 @@
         </span>
         <a class="text-link" href="${escapeHtml(profile.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a class="text-link" href="${escapeHtml(profile.linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="text-link" href="${escapeHtml(profile.scholarUrl)}" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
         <span class="cv-note">CV available by request</span>
       `;
       const copyBtn = document.getElementById("copy-email-btn");
@@ -142,6 +143,30 @@
     if (!list || !data.timeline) return;
 
     list.innerHTML = data.timeline
+      .map(
+        (item) => `
+          <div class="timeline-row">
+            <div class="timeline-left">
+              <span class="timeline-head">
+                <span class="timeline-icon" aria-hidden="true">${TIMELINE_ICONS[item.icon] || ""}</span>
+                <span class="timeline-org">${escapeHtml(item.org)}</span>
+              </span>
+              <span class="timeline-role">${escapeHtml(item.role)}</span>
+            </div>
+            <span class="timeline-period">${escapeHtml(item.period)}</span>
+          </div>
+        `
+      )
+      .join("");
+  }
+
+  function renderTeaching() {
+    const list = document.getElementById("teaching-list");
+    const note = document.getElementById("teaching-note");
+    if (note && data.teachingNote) note.textContent = data.teachingNote;
+    if (!list || !data.teaching) return;
+
+    list.innerHTML = data.teaching
       .map(
         (item) => `
           <div class="timeline-row">
@@ -246,17 +271,27 @@
   }
 
   /* Open Source index */
-  function normalizeRepos(rawList) {
+  function getRepoOverride(rawName) {
     const overrides = data.repoOverrides || {};
+    if (overrides[rawName]) return overrides[rawName];
+    const lower = String(rawName || "").toLowerCase();
+    for (const [k, v] of Object.entries(overrides)) {
+      if (k.toLowerCase() === lower) return v;
+    }
+    return {};
+  }
+
+  function normalizeRepos(rawList) {
     return (Array.isArray(rawList) ? rawList : [])
       .filter((r) => {
         if (!r || r.fork || !r.name) return false;
         const lower = r.name.toLowerCase();
         if (lower.includes("fanfic") || lower === "audiocatcher" || lower === "hackmit2021") return false;
-        return !(overrides[r.name] && overrides[r.name].hide);
+        const ov = getRepoOverride(r.name);
+        return !ov.hide;
       })
       .map((r) => {
-        const ov = overrides[r.name] || {};
+        const ov = getRepoOverride(r.name);
         const year = r.pushed_at ? String(r.pushed_at).slice(0, 4) : "";
         const liveUrl =
           ov.url ||
@@ -268,7 +303,7 @@
         return {
           rawName: r.name,
           name: ov.name || r.name,
-          description: r.description || "",
+          description: r.description || ov.description || "",
           language: r.language || "Other",
           stars: Number(r.stargazers_count) || 0,
           pushedAt: r.pushed_at || "",
@@ -311,14 +346,18 @@
 
   const REPO_ICONS = {
     terminal: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7.5 10 3 2.5-3 2.5"/><path d="M12.5 15h4"/></svg>`,
+    catan: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 16.3 5 16.3 10 12 12.5 7.7 10 7.7 5"/><polygon points="7.7 10 12 12.5 12 17.5 7.7 20 3.4 17.5 3.4 12.5"/><polygon points="16.3 10 20.6 12.5 20.6 17.5 16.3 20 12 17.5 12 12.5"/></svg>`,
+    choke: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h4.5l4.5 4.2h9"/><path d="M3 17.5h4.5l4.5-4.2h9"/><path d="M13 6.5v11" stroke-dasharray="1.8 2.2"/><path d="m18.5 8.5 2.5 2.2-2.5 2.2"/></svg>`,
+    wordle: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.2" width="5" height="5" rx="0.8"/><rect x="9.5" y="3.2" width="5" height="5" rx="0.8" fill="currentColor"/><rect x="15.8" y="3.2" width="5" height="5" rx="0.8"/><rect x="3.2" y="9.5" width="5" height="5" rx="0.8" fill="currentColor"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.8"/><rect x="15.8" y="9.5" width="5" height="5" rx="0.8" fill="currentColor"/><rect x="3.2" y="15.8" width="5" height="5" rx="0.8"/><rect x="9.5" y="15.8" width="5" height="5" rx="0.8"/><rect x="15.8" y="15.8" width="5" height="5" rx="0.8" fill="currentColor"/></svg>`,
     katana: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5c-4.5 1.8-8.2 5.4-11.2 10.2"/><path d="m7.2 11.8 5 5"/><path d="M8.8 14.2 3.8 19.2"/><path d="m4.8 20.2-1-1"/></svg>`,
     airplay: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-1"/><polygon points="12 14.5 17 20.5 7 20.5 12 14.5" fill="currentColor" stroke="none"/></svg>`,
+    hangman: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16"/><path d="M7.5 20.5V4h9v3"/><circle cx="16.5" cy="9.5" r="2.2"/><path d="M16.5 11.7v4.2"/><path d="M14.2 13.5h4.6"/></svg>`,
     workers: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2.3"/><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="18" r="2.3"/><path d="M12 7.8v4.2"/><path d="M12 12 6 15.7"/><path d="m12 12 6 3.7"/></svg>`,
-    svm: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4"/><circle cx="7.5" cy="7.5" r="2" fill="currentColor" stroke="none"/><circle cx="16.5" cy="16.5" r="2" fill="currentColor" stroke="none"/><path d="M4 13.5 13.5 4" stroke-dasharray="2 2.2" stroke-width="1.4"/><path d="M10.5 20 20 10.5" stroke-dasharray="2 2.2" stroke-width="1.4"/></svg>`,
+    vm: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.6"/><path d="M9.5 10.2h5M9.5 13.8h5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></svg>`,
     cloud: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a4.5 4.5 0 0 1-.8-8.9A5.5 5.5 0 0 1 16.9 8.5 4.2 4.2 0 0 1 17.5 19Z"/></svg>`,
     maze: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M8.5 3.5v7h7v-3"/><path d="M3.5 14.5h9v6"/><path d="M16.5 14.5h4"/></svg>`,
     radar: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>`,
-    protocol: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="2.2"/><circle cx="18.5" cy="6.5" r="2.2"/><circle cx="18.5" cy="17.5" r="2.2"/><path d="M7.6 11.1 16.4 7.4"/><path d="m7.6 12.9 8.8 3.7"/></svg>`,
+    tank: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13.5" y="9.8" width="7.5" height="4.4" rx="0.8" fill="currentColor" stroke="none"/><circle cx="9.8" cy="12" r="5.6" fill="currentColor" stroke="none"/><circle cx="9.8" cy="12" r="2.2" fill="var(--bg)" stroke="none"/></svg>`,
     film: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/></svg>`,
     spark: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.4 9.6 21.5 12l-7.1 2.4L12 21.5l-2.4-7.1L2.5 12l7.1-2.4L12 2.5Z"/></svg>`,
     phone: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2"/><path d="M10.5 18h3"/></svg>`,
@@ -326,26 +365,30 @@
   };
 
   function getRepoIcon(rawName) {
+    const key = String(rawName || "").toLowerCase();
     const map = {
       "language-compiler": BUILD_ICONS.hare,
       "sce-chess": BUILD_ICONS.chess,
       "symbolic-differentiator": BUILD_ICONS.diff,
       "firebolt55439.github.io": REPO_ICONS.terminal,
+      catan: REPO_ICONS.catan,
+      "cs244-choke-replication": REPO_ICONS.choke,
+      "crustacean-wordle": REPO_ICONS.wordle,
       katana: REPO_ICONS.katana,
       libairplay: REPO_ICONS.airplay,
-      "airplay-hangman": REPO_ICONS.airplay,
-      Subworkers: REPO_ICONS.workers,
-      svm: REPO_ICONS.svm,
-      CloudyTabs: REPO_ICONS.cloud,
+      "airplay-hangman": REPO_ICONS.hangman,
+      subworkers: REPO_ICONS.workers,
+      svm: REPO_ICONS.vm,
+      cloudytabs: REPO_ICONS.cloud,
       "maze-generator": REPO_ICONS.maze,
       "battleboat-online": REPO_ICONS.radar,
-      "PHP-Battleship": REPO_ICONS.radar,
-      "Diep.io-Protocol": REPO_ICONS.protocol,
+      "php-battleship": REPO_ICONS.radar,
+      "diep.io-protocol": REPO_ICONS.tank,
       gomovies: REPO_ICONS.film,
       "trivia-oracle": REPO_ICONS.spark,
       "ios-hangman": REPO_ICONS.phone,
     };
-    return map[rawName] || REPO_ICONS.fallback;
+    return map[key] || REPO_ICONS.fallback;
   }
 
   function renderRepoList() {
@@ -493,6 +536,7 @@
     renderIntro();
     renderTimeline();
     renderPapers();
+    renderTeaching();
     renderHighlights();
     bindEvents();
     loadRepos();
