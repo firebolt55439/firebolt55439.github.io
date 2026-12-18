@@ -814,6 +814,19 @@
     }
   }
 
+  function scrollToSectionTop(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+    window.requestAnimationFrame(() => {
+      const topGap = 24;
+      const rect = section.getBoundingClientRect();
+      const targetY = Math.max(0, window.scrollY + rect.top - topGap);
+      const prefersReduced =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: targetY, behavior: prefersReduced ? "auto" : "smooth" });
+    });
+  }
+
   /* Interactions & keyboard shortcuts */
   function bindEvents() {
     const themeBtn = document.getElementById("theme-toggle");
@@ -825,6 +838,7 @@
         const willExpand = !state.timelineExpanded;
         state.timelineExpanded = willExpand;
         renderTimeline(willExpand);
+        scrollToSectionTop("timeline");
       });
     }
 
@@ -834,6 +848,7 @@
         const willExpand = !state.recognitionsExpanded;
         state.recognitionsExpanded = willExpand;
         renderRecognitions(willExpand);
+        scrollToSectionTop("recognitions");
       });
     }
 
@@ -843,6 +858,7 @@
         const willExpand = !state.highlightsExpanded;
         state.highlightsExpanded = willExpand;
         renderHighlights(willExpand);
+        scrollToSectionTop("projects");
       });
     }
 

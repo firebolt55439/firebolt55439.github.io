@@ -13,8 +13,8 @@ window.SITE_DATA = {
     scholarUrl: "https://scholar.google.com/citations?user=7U3OrQEAAAAJ",
     alphaxivUrl: "https://www.alphaxiv.org",
     bio: [
-      "ML engineering lead and researcher building computer-use agents, post-training RL, and ML runtimes.",
-      "Most recently led **Digital Optimus** (Tesla × xAI) and the **Optimus ML runtime** at Tesla Autopilot. Earlier, helped build **alphaXiv** at Stanford and researched systems at UC Berkeley. Outside of work, enjoys building side projects and the occasional hackathon.",
+      "ML engineering & research manager leading teams building computer-use agents, post-training RL, and ML runtimes.",
+      "Started in systems and ML research—helping build **alphaXiv** at Stanford and publishing at UC Berkeley—before leading **Digital Optimus** (Tesla × xAI) and the **Optimus ML runtime** at Tesla Autopilot. Outside of work, enjoys building side projects and the occasional hackathon.",
     ],
     digitalOptimusTip: "née Macrohard, also known as Groktimus and Digimus",
   },
