@@ -43,7 +43,7 @@ python3 -m http.server 8000
 
 ## Deployment
 
-Pushing to `master` triggers GitHub Pages (`build_type: legacy`, `cname: skohli.dev`, `https_enforced: true`). Check status with:
+Pushing to `master` triggers GitHub Pages (`build_type: legacy`, `cname: skohli.dev`, `https_enforced: true`). Bump the `?v=` query parameter on `main.css`, `data.js`, and `app.js` in `index.html` whenever changing CSS/JS so GitHub Pages' 10-minute `Cache-Control: max-age=600` never serves mismatched assets. Check status with:
 
 ```bash
 gh api repos/firebolt55439/firebolt55439.github.io/pages

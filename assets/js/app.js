@@ -641,7 +641,7 @@
 
     if (intro) intro.textContent = archives.intro || "";
     const items = Array.isArray(archives.items) ? archives.items : [];
-    if (count) count.textContent = `${items.length} relics · mostly abandoned`;
+    if (count) count.textContent = `${items.length} relics`;
 
     scroll.innerHTML = items
       .map(
