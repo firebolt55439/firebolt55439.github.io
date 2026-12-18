@@ -639,9 +639,11 @@
     const archives = data.forbiddenArchives;
     if (!toggle || !panel || !scroll || !archives) return;
 
+    const heading = document.getElementById("archives-heading");
     if (intro) intro.textContent = archives.intro || "";
     const items = Array.isArray(archives.items) ? archives.items : [];
-    if (count) count.textContent = `${items.length} relics`;
+    const baseCountText = `${items.length} relics`;
+    if (count) count.textContent = baseCountText;
 
     scroll.innerHTML = items
       .map(
@@ -666,9 +668,61 @@
     };
     scroll.addEventListener("scroll", updateScrollCue, { passive: true });
 
+    let decryptRaf = 0;
+    let unsealTimer = 0;
+    const stopUnsealFx = () => {
+      if (decryptRaf) {
+        window.cancelAnimationFrame(decryptRaf);
+        decryptRaf = 0;
+      }
+      if (unsealTimer) {
+        window.clearTimeout(unsealTimer);
+        unsealTimer = 0;
+      }
+      if (heading) {
+        heading.textContent = "Forbidden Archives";
+        heading.classList.remove("is-decrypting");
+      }
+      if (count) {
+        count.textContent = baseCountText;
+        count.classList.remove("is-unsealing");
+      }
+    };
+
+    const runDecrypt = (el, target) => {
+      if (!el) return;
+      const glyphs = "░▒▓/\\_-01#";
+      const duration = 420;
+      const start = window.performance && window.performance.now ? window.performance.now() : Date.now();
+      el.classList.add("is-decrypting");
+      const tick = (now) => {
+        const t = Math.min(1, Math.max(0, (now - start) / duration));
+        const revealed = Math.floor(t * target.length);
+        let out = "";
+        for (let i = 0; i < target.length; i++) {
+          const ch = target[i];
+          if (i < revealed || ch === " ") {
+            out += ch;
+          } else {
+            out += glyphs[Math.floor(Math.random() * glyphs.length)];
+          }
+        }
+        el.textContent = out;
+        if (t < 1) {
+          decryptRaf = window.requestAnimationFrame(tick);
+        } else {
+          decryptRaf = 0;
+          el.textContent = target;
+          el.classList.remove("is-decrypting");
+        }
+      };
+      decryptRaf = window.requestAnimationFrame(tick);
+    };
+
     const icon = toggle.querySelector(".archives-toggle-icon");
     const label = toggle.querySelector(".archives-toggle-label");
     const setOpen = (open, animate) => {
+      stopUnsealFx();
       panel.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
       if (icon) icon.textContent = open ? "▾" : "▸";
@@ -676,16 +730,30 @@
         label.textContent = open ? "hide forbidden archives" : "forbidden archives (2012—2017)";
       }
       if (open) {
+        const prefersReduced =
+          window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (animate) {
           panel.classList.remove("is-opening");
           void panel.offsetWidth;
           panel.classList.add("is-opening");
+          if (!prefersReduced) {
+            runDecrypt(heading, "Forbidden Archives");
+            if (count) {
+              count.textContent = `unsealed · ${baseCountText}`;
+              count.classList.add("is-unsealing");
+              unsealTimer = window.setTimeout(() => {
+                unsealTimer = 0;
+                count.textContent = baseCountText;
+                count.classList.remove("is-unsealing");
+              }, 950);
+            }
+          }
           scroll.querySelectorAll(".archive-row").forEach((row, idx) => {
-            row.classList.remove("is-newly-expanded");
+            row.classList.remove("is-declassifying");
             if (idx < 8) {
-              row.style.setProperty("--delay", `${60 + idx * 24}ms`);
+              row.style.setProperty("--delay", `${100 + idx * 38}ms`);
               void row.offsetWidth;
-              row.classList.add("is-newly-expanded");
+              row.classList.add("is-declassifying");
             }
           });
         }
@@ -695,15 +763,13 @@
             const section = document.getElementById("archives") || panel;
             const sectionRect = section.getBoundingClientRect();
             const panelRect = panel.getBoundingClientRect();
-            const bottomGap = 36;
+            const bottomGap = 32;
             const topGap = 24;
             if (panelRect.bottom > window.innerHeight - bottomGap) {
               const needed = panelRect.bottom - (window.innerHeight - bottomGap);
               const maxScroll = Math.max(0, sectionRect.top - topGap);
               const delta = Math.min(needed, maxScroll);
               if (delta > 0) {
-                const prefersReduced =
-                  window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
                 window.scrollBy({ top: delta, behavior: prefersReduced ? "auto" : "smooth" });
               }
             }

@@ -294,15 +294,12 @@ strong {
 
 .expand-toggle {
   color: var(--text-secondary);
-  border-bottom: 1px dotted var(--text-muted);
-  padding-bottom: 1px;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .expand-toggle:hover,
 .expand-toggle:focus-visible {
   color: var(--accent);
-  border-bottom-color: var(--accent);
 }
 
 .expand-count {
@@ -701,41 +698,106 @@ strong {
 }
 
 .archives-panel {
-  margin-top: 14px;
-  padding: 18px 18px 8px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--hover);
+  margin-top: 28px;
+  position: relative;
 }
 
 .archives-panel[hidden] {
   display: none;
 }
 
-@keyframes archivePanelReveal {
+#archives-heading {
+  transition: color 0.35s ease;
+}
+
+#archives-heading.is-decrypting {
+  color: var(--accent);
+}
+
+#archives-count {
+  transition: color 0.35s ease;
+}
+
+#archives-count.is-unsealing {
+  color: var(--accent);
+}
+
+@keyframes archiveUnsealLine {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.95;
+  }
+  55% {
+    transform: scaleX(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes archiveIntroReveal {
   0% {
     opacity: 0;
-    transform: translateY(-6px) scale(0.993);
-    border-color: var(--accent);
-  }
-  45% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    border-color: var(--accent);
+    transform: translateY(-3px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    border-color: var(--border);
+    transform: translateY(0);
   }
 }
 
-.archives-panel.is-opening {
-  animation: archivePanelReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes archiveDeclassify {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    background-color: rgba(217, 155, 82, 0.14);
+  }
+  45% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    background-color: rgba(217, 155, 82, 0.08);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    background-color: transparent;
+  }
 }
 
-.archive-row.is-newly-expanded {
-  animation: timelineReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
+@keyframes archiveDeclassifyLight {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    background-color: rgba(180, 105, 30, 0.11);
+  }
+  45% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    background-color: rgba(180, 105, 30, 0.06);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    background-color: transparent;
+  }
+}
+
+.archives-panel.is-opening .archives-scroll-wrap::before {
+  animation: archiveUnsealLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.archives-panel.is-opening .archives-intro {
+  animation: archiveIntroReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.archive-row.is-declassifying {
+  animation: archiveDeclassify 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both;
+}
+
+[data-theme="light"] .archive-row.is-declassifying {
+  animation-name: archiveDeclassifyLight;
 }
 
 .archives-head {
@@ -761,6 +823,21 @@ strong {
   position: relative;
 }
 
+.archives-scroll-wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
 .archives-scroll-wrap::after {
   content: "";
   position: absolute;
@@ -769,7 +846,7 @@ strong {
   bottom: 0;
   height: 44px;
   pointer-events: none;
-  background: linear-gradient(to bottom, transparent, var(--hover));
+  background: linear-gradient(to bottom, transparent, var(--bg));
   transition: opacity 0.18s ease;
 }
 
@@ -815,8 +892,14 @@ strong {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 2px 14px;
-  padding: 9px 0;
+  padding: 10px 6px;
+  border-radius: 4px;
   border-bottom: 1px solid var(--border);
+  transition: background-color 0.12s ease;
+}
+
+.archive-row:hover {
+  background: var(--hover);
 }
 
 .archive-row:last-child {
