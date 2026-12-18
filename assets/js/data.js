@@ -14,7 +14,7 @@ window.SITE_DATA = {
     alphaxivUrl: "https://www.alphaxiv.org",
     bio: [
       "ML lead and researcher working on multimodal and computer-use agents, post-training RL, and ML runtimes.",
-      "Most recently led post-training, RL, and data for **Digital Optimus** (Tesla × xAI) and the **Optimus ML runtime**. Earlier, helped build **alphaXiv** at Stanford and researched systems at UC Berkeley. Outside of work, enjoys side projects and the occasional hackathon.",
+      "Most recently led post-training, RL, and data for **Digital Optimus** (Tesla × xAI), and the **Optimus ML runtime**. Earlier, helped build **alphaXiv** at Stanford and researched systems at UC Berkeley. Outside of work, enjoys side projects and the occasional hackathon.",
     ],
     digitalOptimusTip: "née Macrohard, also known as Groktimus and Digimus",
   },
