@@ -93,7 +93,19 @@
     const { profile } = data;
 
     if (bioEl) {
-      bioEl.innerHTML = profile.bio.map((p) => `<p>${formatInline(p)}</p>`).join("");
+      const tipText = data.profile.digitalOptimusTip;
+      bioEl.innerHTML = profile.bio
+        .map((p) => {
+          let html = formatInline(p);
+          if (tipText) {
+            html = html.replace(
+              "<strong>Digital Optimus</strong>",
+              `<span class="easter-tip" tabindex="0" role="note" aria-label="Digital Optimus (${escapeHtml(tipText)})" data-tip="${escapeHtml(tipText)}"><strong>Digital Optimus</strong></span>`
+            );
+          }
+          return `<p>${html}</p>`;
+        })
+        .join("");
     }
 
     if (contactEl) {
@@ -121,6 +133,8 @@
     berkeley: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 1.8 9.9 6.5h4.2L12 1.8ZM9.6 7.5v13.2H7.4V22h9.2v-1.3h-2.2V7.5H9.6Zm1.4 2.2h2v2.2h-2V9.7Z"/></svg>`,
     citadel: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5V9H3V7.5Zm1.8 3h2.8v8H4.8v-8Zm5.8 0h2.8v8h-2.8v-8Zm5.8 0h2.8v8h-2.8v-8ZM3 19.5h18V21H3v-1.5Z"/></svg>`,
     microsoft: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8.3" height="8.3"/><rect x="12.7" y="3" width="8.3" height="8.3"/><rect x="3" y="12.7" width="8.3" height="8.3"/><rect x="12.7" y="12.7" width="8.3" height="8.3"/></svg>`,
+    llnl: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9.2" ry="3.8"/><ellipse cx="12" cy="12" rx="9.2" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.2" ry="3.8" transform="rotate(120 12 12)"/></svg>`,
+    nutanix: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M2.8 5.2h4.1l5.1 5.1 5.1-5.1h4.1l-7.1 6.8 7.1 6.8h-4.1L12 13.7l-5.1 5.1H2.8L9.9 12 2.8 5.2Z"/></svg>`,
   };
 
   function renderTimeline() {

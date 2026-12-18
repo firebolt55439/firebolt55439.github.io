@@ -14,6 +14,7 @@ window.SITE_DATA = {
       "Machine learning engineer and researcher in the Bay Area working on post-training RL, multimodal agents, and low-latency ML runtimes.",
       "Most recently led **Digital Optimus** (Tesla × xAI) and the **Optimus ML runtime** at Tesla Autopilot. Earlier, helped build **alphaXiv** at Stanford AI Lab and researched systems and program synthesis at UC Berkeley’s SkyLab and RISELab. Outside of work, I enjoy building side projects and the occasional hackathon.",
     ],
+    digitalOptimusTip: "née Macrohard, also known as Groktimus and Digimus",
   },
 
   timeline: [
@@ -25,6 +26,8 @@ window.SITE_DATA = {
     { org: "UC Berkeley", icon: "berkeley", role: "B.S., EECS (Distributed Systems)", period: "2018—2022" },
     { org: "Citadel", icon: "citadel", role: "Software Engineer Intern", period: "2021" },
     { org: "Microsoft", icon: "microsoft", role: "Software Engineer Intern", period: "2020" },
+    { org: "Lawrence Livermore National Lab", icon: "llnl", role: "Computational Scholar Intern", period: "2019" },
+    { org: "Nutanix", icon: "nutanix", role: "Software Engineer Intern", period: "2015, 2017" },
   ],
 
   papers: [
