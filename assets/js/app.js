@@ -152,9 +152,12 @@
     riselab: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="4" y="14" width="3.5" height="6.5" rx="0.8"/><rect x="10.25" y="9.5" width="3.5" height="11" rx="0.8"/><rect x="16.5" y="4.5" width="3.5" height="16" rx="0.8"/></svg>`,
     launchpad: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.2c3-.8 5.2-.8 5.2-.8s0 2.2-.8 5.2c-.8 2.9-3.1 5.6-6.2 7.8l-4.9-4.9c2.2-3.1 4.9-5.4 7.7-6.3Z"/><path d="m7.8 11.3-3.5.7 2.2 2.2"/><path d="m12.7 16.2-.7 3.5-2.2-2.2"/><circle cx="14.6" cy="9.4" r="1.4" fill="currentColor" stroke="none"/></svg>`,
     harker: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.8 5.6v6.2c0 4.6 3.1 8 7.2 9.4 4.1-1.4 7.2-4.8 7.2-9.4V5.6L12 2.8Z"/><path d="M12 7v8.5M8.5 11.2h7"/></svg>`,
+    relentlo: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 8.5 7l4.5 7.5 3.5-5 4 8"/></svg>`,
+    enabletech: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>`,
+    realization: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M7.5 16V8.5h3.2a2 2 0 0 1 0 4H7.5M10.2 12.5 12 16"/><path d="M13.5 11h3.5l-3.5 5h3.5"/></svg>`,
   };
 
-  function renderTimeline() {
+  function renderTimeline(animateAdded) {
     const list = document.getElementById("timeline-list");
     const toggle = document.getElementById("timeline-toggle");
     if (!list || !data.timeline) return;
@@ -166,11 +169,16 @@
     }
 
     const visible = data.timeline.filter((i) => state.timelineExpanded || !i.expandedOnly);
+    let addedIdx = 0;
 
     list.innerHTML = visible
-      .map(
-        (item) => `
-          <div class="timeline-row">
+      .map((item) => {
+        const isNew = Boolean(animateAdded && item.expandedOnly);
+        const animAttrs = isNew
+          ? ` class="timeline-row is-newly-expanded" style="--delay:${addedIdx++ * 28}ms"`
+          : ` class="timeline-row"`;
+        return `
+          <div${animAttrs}>
             <div class="timeline-left">
               <span class="timeline-head">
                 <span class="timeline-icon" aria-hidden="true">${TIMELINE_ICONS[item.icon] || ""}</span>
@@ -184,8 +192,8 @@
             </div>
             <span class="timeline-period">${escapeHtml(item.period)}</span>
           </div>
-        `
-      )
+        `;
+      })
       .join("");
   }
 
@@ -602,8 +610,9 @@
     const timelineToggle = document.getElementById("timeline-toggle");
     if (timelineToggle) {
       timelineToggle.addEventListener("click", () => {
-        state.timelineExpanded = !state.timelineExpanded;
-        renderTimeline();
+        const willExpand = !state.timelineExpanded;
+        state.timelineExpanded = willExpand;
+        renderTimeline(willExpand);
       });
     }
 

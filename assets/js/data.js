@@ -29,12 +29,15 @@ window.SITE_DATA = {
     { org: "Berkeley RISELab", icon: "riselab", role: "Research Assistant · Program Synthesis", period: "2021—2023", expandedOnly: true },
     { org: "Roblox", icon: "roblox", role: "Software Engineer Intern", period: "2022" },
     { org: "UC Berkeley", icon: "berkeley", role: "B.S., Electrical Engineering & Computer Sciences", tip: "Focus: Distributed Systems · summa cum laude", period: "2018—2022" },
-    { org: "UC Berkeley Engineering", icon: "berkeley", role: "Research Assistant · Group Formation", period: "2020—2022", expandedOnly: true },
+    { org: "UC Berkeley College of Engineering", icon: "berkeley", role: "Research Assistant · Group Formation", period: "2020—2022", expandedOnly: true },
+    { org: "Cal Launchpad", icon: "launchpad", role: "Machine Learning Engineer & Project Leader", period: "2018—2022", expandedOnly: true },
+    { org: "Relentlo", icon: "relentlo", role: "Software Engineer", period: "2021—2022", expandedOnly: true },
     { org: "Citadel", icon: "citadel", role: "Software Engineer Intern", period: "2021" },
     { org: "Microsoft", icon: "microsoft", role: "Software Engineer Intern", period: "2020" },
     { org: "Lawrence Livermore National Lab", icon: "llnl", role: "Computational Scholar Intern", period: "2019" },
-    { org: "Cal Launchpad", icon: "launchpad", role: "Machine Learning Developer", period: "2018—2019", expandedOnly: true },
+    { org: "EnableTech@Berkeley", icon: "enabletech", role: "Software Developer · eyeMouse", period: "2018—2019", expandedOnly: true },
     { org: "The Harker School", icon: "harker", role: "High School", period: "2014—2018", expandedOnly: true },
+    { org: "Realization Technologies", icon: "realization", role: "Software Development Consultant", period: "2016", expandedOnly: true },
     { org: "Nutanix", icon: "nutanix", role: "Software Engineer Intern", period: "2015, 2017" },
   ],
 
@@ -50,7 +53,7 @@ window.SITE_DATA = {
   ],
 
   teaching: [
-    { org: "Stanford CS111", icon: "stanford", role: "Operating Systems Principles · Graduate Course Assistant", period: "2023—2024" },
+    { org: "Stanford CS111", icon: "stanford", role: "Operating Systems Principles · Graduate Course Assistant", period: "2022—2024" },
     { org: "UC Berkeley CS61B", icon: "berkeley", role: "Data Structures · Teaching Assistant", period: "2021—2022" },
     { org: "UC Berkeley EECS16A/B", icon: "berkeley", role: "Information Devices & Systems · Teaching Assistant", period: "2019—2020" },
   ],
@@ -167,7 +170,7 @@ window.SITE_DATA = {
       icon: "dreamrl",
       description: "World-model RL agent (CNN-VAE → MDN-RNN → CMA-ES) trained on OpenAI Gym CarRacing-v0.",
       meta: "TensorFlow / RL",
-      url: null,
+      url: "https://github.com/callaunchpad/DreamRL",
     },
   ],
 
