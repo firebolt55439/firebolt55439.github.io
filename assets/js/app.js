@@ -15,6 +15,7 @@
     timelineExpanded: false,
     recognitionsExpanded: false,
     highlightsExpanded: false,
+    openTimelineDetails: new Set(),
   };
 
   function escapeHtml(value) {
@@ -191,11 +192,25 @@
     list.innerHTML = visible
       .map((item) => {
         const isNew = Boolean(animateAdded && item.expandedOnly);
-        const animAttrs = isNew
-          ? ` class="timeline-row is-newly-expanded" style="--delay:${addedIdx++ * 28}ms"`
-          : ` class="timeline-row"`;
+        const hasDetails = Array.isArray(item.details) && item.details.length > 0;
+        const isOpen = hasDetails && state.openTimelineDetails.has(item.org);
+        const classes = ["timeline-row"];
+        if (isNew) classes.push("is-newly-expanded");
+        if (hasDetails) classes.push("is-expandable");
+        const styleAttr = isNew ? ` style="--delay:${addedIdx++ * 28}ms"` : "";
+        const expandAttrs = hasDetails
+          ? ` tabindex="0" role="button" aria-expanded="${isOpen}" data-detail-key="${escapeHtml(item.org)}"`
+          : "";
+        const detailsHtml = hasDetails
+          ? `<div class="timeline-details"${isOpen ? "" : " hidden"}>${item.details
+              .map(
+                (d) =>
+                  `<div class="timeline-detail-line"><span class="timeline-detail-label">${escapeHtml(d.label)}</span> · ${escapeHtml(d.text)}</div>`
+              )
+              .join("")}</div>`
+          : "";
         return `
-          <div${animAttrs}>
+          <div class="${classes.join(" ")}"${styleAttr}${expandAttrs}>
             <div class="timeline-left">
               <span class="timeline-head">
                 <span class="timeline-icon" aria-hidden="true">${TIMELINE_ICONS[item.icon] || ""}</span>
@@ -207,12 +222,50 @@
                   : escapeHtml(item.role)
               }</span>
             </div>
-            <span class="timeline-period">${escapeHtml(item.period)}</span>
-            ${item.note ? `<div class="timeline-note">${escapeHtml(item.note)}</div>` : ""}
+            <span class="timeline-period">${escapeHtml(item.period)}${
+              hasDetails
+                ? `<span class="timeline-caret" aria-hidden="true">${isOpen ? "▴" : "▾"}</span>`
+                : ""
+            }</span>
+            ${detailsHtml}
           </div>
         `;
       })
       .join("");
+
+    list.querySelectorAll("[data-detail-key]").forEach((row) => {
+      const toggleRow = () => {
+        const key = row.dataset.detailKey;
+        const detailsEl = row.querySelector(".timeline-details");
+        const caretEl = row.querySelector(".timeline-caret");
+        if (!key || !detailsEl) return;
+        const willOpen = !state.openTimelineDetails.has(key);
+        if (willOpen) {
+          state.openTimelineDetails.add(key);
+          detailsEl.hidden = false;
+          detailsEl.classList.remove("is-opening");
+          void detailsEl.offsetWidth;
+          detailsEl.classList.add("is-opening");
+        } else {
+          state.openTimelineDetails.delete(key);
+          detailsEl.hidden = true;
+          detailsEl.classList.remove("is-opening");
+        }
+        row.setAttribute("aria-expanded", String(willOpen));
+        if (caretEl) caretEl.textContent = willOpen ? "▴" : "▾";
+      };
+      row.addEventListener("click", (e) => {
+        if (e.target && e.target.closest("a, button")) return;
+        toggleRow();
+      });
+      row.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          if (e.target && e.target.closest("a, button")) return;
+          e.preventDefault();
+          toggleRow();
+        }
+      });
+    });
   }
 
   function renderTeaching() {
@@ -917,6 +970,7 @@
       if (params.get("timeline") === "all") state.timelineExpanded = true;
       if (params.get("recognitions") === "all") state.recognitionsExpanded = true;
       if (params.get("projects") === "all") state.highlightsExpanded = true;
+      if (params.get("details") === "1") state.openTimelineDetails.add("Tesla × xAI");
     } catch {
       // Ignore URL parsing issues
     }

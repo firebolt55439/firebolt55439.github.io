@@ -25,7 +25,16 @@ window.SITE_DATA = {
       icon: "tesla",
       partnerIcon: "xai",
       role: "Autopilot Manager, Senior Staff ML Engineer",
-      note: "Digital Optimus · grew team 3 → 30+, shipped to 1M+ MAUs (Grok Bot) & Optimus runtime",
+      details: [
+        {
+          label: "Digital Optimus",
+          text: "Grew team 3 → 30+, shipped agents to 1M+ MAUs (Grok Bot) & Tesla.",
+        },
+        {
+          label: "Optimus ML runtime",
+          text: "Cross-SoC orchestration & voice-to-action planning on Gen 2+ robots.",
+        },
+      ],
       period: "2024—2026",
     },
     { org: "Stanford AI Lab", icon: "alphaxiv", role: "Research Engineer · alphaXiv", period: "2023—2024" },
