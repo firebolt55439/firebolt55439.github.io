@@ -159,6 +159,7 @@
     trophy: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a2 2 0 0 0 2 2.8M17 6h2.5a2 2 0 0 1-2 2.8"/><path d="M12 14v4M8.5 20h7"/></svg>`,
     code: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>`,
     belt: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5h18"/><path d="M3 13.5h18"/><rect x="10" y="9.2" width="4" height="5.6" rx="0.8" fill="currentColor" stroke="none"/><path d="m10.5 14.8-3 5.2M13.5 14.8l3 5.2"/></svg>`,
+    award: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.8 7 21l5-2.5L17 21l-1.5-7.2"/></svg>`,
   };
 
   function renderTimeline(animateAdded) {

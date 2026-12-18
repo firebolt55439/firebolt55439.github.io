@@ -66,6 +66,7 @@ window.SITE_DATA = {
     { title: "Garage Team Hero Award", icon: "microsoft", detail: "Microsoft Azure Communication Services", period: "2020" },
     { title: "Edward Frank Kraft Prize", icon: "berkeley", detail: "UC Berkeley · Freshman honors & Dean’s List (4×)", period: "2019—2020", expandedOnly: true },
     { title: "Regents’ & Chancellor’s Finalist", icon: "berkeley", detail: "UC Berkeley top undergraduate scholarship", period: "2018", expandedOnly: true },
+    { title: "ACT Perfect Scorer", icon: "award", detail: "Composite 36 · Top <0.1% nationally", period: "2018", expandedOnly: true },
     { title: "National Economics Challenge", icon: "trophy", detail: "4th in nation · Televised finals on CNBC", period: "2017", expandedOnly: true },
     { title: "USACO Gold Division", icon: "code", detail: "USA Computing Olympiad", period: "2016", expandedOnly: true },
     { title: "1st Degree Black Belt", icon: "belt", detail: "Mixed martial arts", period: "2011", expandedOnly: true },
