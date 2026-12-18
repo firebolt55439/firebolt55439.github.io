@@ -8,7 +8,7 @@ Zero-build static site hosted directly on GitHub Pages (`legacy` mode from `mast
 
 - `index.html` — Semantic shell, theme bootstrap (`?theme=light|dark` → `localStorage` → `dark`), Open Graph / Twitter Card tags, `schema.org/Person` JSON-LD, and static `<p>` bio fallback for non-JS crawlers.
 - `assets/css/main.css` — Single-column (`max-width: 680px`) editorial stylesheet with dark and light CSS custom properties, hairline lists, inline tooltips (`.easter-tip`), and collapsible archives drawer.
-- `assets/js/data.js` — Single source of truth (`window.SITE_DATA`) for profile, bio, `timeline`, `teachingAwards`, `teaching`, `papers`, `highlights` (Selected Builds), `repoOverrides`, `fallbackRepos`, and `forbiddenArchives`.
+- `assets/js/data.js` — Single source of truth (`window.SITE_DATA`) for profile, bio, `timeline`, `teachingAwards`, `teaching`, `recognitions`, `papers`, `highlights` (Selected Builds), `repoOverrides`, `fallbackRepos`, and `forbiddenArchives`.
 - `assets/js/app.js` — Rendering, inline monochrome SVG icon maps (`TIMELINE_ICONS`, `BUILD_ICONS`, `REPO_ICONS`), live GitHub REST API sync (30-min `localStorage` cache + `fallbackRepos`), inline clipboard feedback, and keyboard shortcuts (`t` theme, `c` email, `/` filter).
 - `robots.txt` / `sitemap.xml` — Search indexing config pointing crawlers to `https://skohli.dev/sitemap.xml`.
 - `.nojekyll` / `CNAME` — Required for static GitHub Pages serving at `https://skohli.dev/`. Do not delete or modify `CNAME`.
@@ -37,7 +37,7 @@ Zero-build static site hosted directly on GitHub Pages (`legacy` mode from `mast
 python3 -m http.server 8000
 ```
 
-- Query params: `?theme=light` / `?theme=dark` (theme override), `?archives=1` (opens Forbidden Archives drawer for inspection).
+- Query params: `?theme=light` / `?theme=dark` (theme override), `?timeline=all` / `?recognitions=all` (expand optional rows), `?archives=1` (opens Forbidden Archives drawer for inspection).
 - Validate JSON-LD in `index.html` (`json.loads`) and `sitemap.xml` (`ElementTree`) after SEO edits.
 - Visually check changes across desktop (`1440px`), tablet (`720px`), and mobile (`520px`) in headless Chrome (`file://.../index.html` works offline using `fallbackRepos`), verifying zero horizontal overflow and no unintended blue hex values.
 

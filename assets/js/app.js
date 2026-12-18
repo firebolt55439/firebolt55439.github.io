@@ -13,6 +13,7 @@
     activeLang: "all",
     query: "",
     timelineExpanded: false,
+    recognitionsExpanded: false,
   };
 
   function escapeHtml(value) {
@@ -155,6 +156,9 @@
     relentlo: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17.5 8.5 7l4.5 7.5 3.5-5 4 8"/></svg>`,
     enabletech: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 6.2 12 6.2 21.5 12 21.5 12 18 17.8 12 17.8 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></svg>`,
     realization: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M7.5 16V8.5h3.2a2 2 0 0 1 0 4H7.5M10.2 12.5 12 16"/><path d="M13.5 11h3.5l-3.5 5h3.5"/></svg>`,
+    trophy: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a2 2 0 0 0 2 2.8M17 6h2.5a2 2 0 0 1-2 2.8"/><path d="M12 14v4M8.5 20h7"/></svg>`,
+    code: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>`,
+    belt: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5h18"/><path d="M3 13.5h18"/><rect x="10" y="9.2" width="4" height="5.6" rx="0.8" fill="currentColor" stroke="none"/><path d="m10.5 14.8-3 5.2M13.5 14.8l3 5.2"/></svg>`,
   };
 
   function renderTimeline(animateAdded) {
@@ -225,6 +229,48 @@
           </div>
         `
       )
+      .join("");
+  }
+
+  function renderRecognitions(animateAdded) {
+    const list = document.getElementById("recognitions-list");
+    const toggle = document.getElementById("recognitions-toggle");
+    if (!list || !data.recognitions) return;
+
+    const extraCount = data.recognitions.filter((i) => i.expandedOnly).length;
+    if (toggle) {
+      toggle.textContent = state.recognitionsExpanded ? "compact" : `expand (+${extraCount})`;
+      toggle.setAttribute("aria-expanded", String(state.recognitionsExpanded));
+    }
+
+    const visible = data.recognitions.filter(
+      (i) => state.recognitionsExpanded || !i.expandedOnly
+    );
+    let addedIdx = 0;
+
+    list.innerHTML = visible
+      .map((item) => {
+        const isNew = Boolean(animateAdded && item.expandedOnly);
+        const animAttrs = isNew
+          ? ` class="timeline-row is-newly-expanded" style="--delay:${addedIdx++ * 28}ms"`
+          : ` class="timeline-row"`;
+        return `
+          <div${animAttrs}>
+            <div class="timeline-left">
+              <span class="timeline-head">
+                <span class="timeline-icon" aria-hidden="true">${TIMELINE_ICONS[item.icon] || ""}</span>
+                <span class="timeline-org">${
+                  item.url
+                    ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>`
+                    : escapeHtml(item.title)
+                }</span>
+              </span>
+              <span class="timeline-role">${escapeHtml(item.detail)}</span>
+            </div>
+            <span class="timeline-period">${escapeHtml(item.period)}</span>
+          </div>
+        `;
+      })
       .join("");
   }
 
@@ -580,23 +626,38 @@
 
     const icon = toggle.querySelector(".archives-toggle-icon");
     const label = toggle.querySelector(".archives-toggle-label");
-    const setOpen = (open) => {
+    const setOpen = (open, animate) => {
       panel.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
       if (icon) icon.textContent = open ? "▾" : "▸";
       if (label) {
         label.textContent = open ? "hide forbidden archives" : "forbidden archives (2012—2017)";
       }
-      if (open) window.requestAnimationFrame(updateScrollCue);
+      if (open) {
+        if (animate) {
+          panel.classList.remove("is-opening");
+          void panel.offsetWidth;
+          panel.classList.add("is-opening");
+          scroll.querySelectorAll(".archive-row").forEach((row, idx) => {
+            row.classList.remove("is-newly-expanded");
+            if (idx < 8) {
+              row.style.setProperty("--delay", `${60 + idx * 24}ms`);
+              void row.offsetWidth;
+              row.classList.add("is-newly-expanded");
+            }
+          });
+        }
+        window.requestAnimationFrame(updateScrollCue);
+      }
     };
 
     toggle.addEventListener("click", () => {
-      setOpen(panel.hidden);
+      setOpen(panel.hidden, true);
     });
 
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.get("archives") === "1") setOpen(true);
+      if (params.get("archives") === "1") setOpen(true, false);
     } catch {
       // Ignore URL parsing issues
     }
@@ -613,6 +674,15 @@
         const willExpand = !state.timelineExpanded;
         state.timelineExpanded = willExpand;
         renderTimeline(willExpand);
+      });
+    }
+
+    const recognitionsToggle = document.getElementById("recognitions-toggle");
+    if (recognitionsToggle) {
+      recognitionsToggle.addEventListener("click", () => {
+        const willExpand = !state.recognitionsExpanded;
+        state.recognitionsExpanded = willExpand;
+        renderRecognitions(willExpand);
       });
     }
 
@@ -659,6 +729,7 @@
     try {
       const params = new URLSearchParams(window.location.search);
       if (params.get("timeline") === "all") state.timelineExpanded = true;
+      if (params.get("recognitions") === "all") state.recognitionsExpanded = true;
     } catch {
       // Ignore URL parsing issues
     }
@@ -667,6 +738,7 @@
     renderTimeline();
     renderPapers();
     renderTeaching();
+    renderRecognitions();
     renderHighlights();
     renderForbiddenArchives();
     bindEvents();

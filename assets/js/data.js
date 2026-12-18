@@ -58,6 +58,19 @@ window.SITE_DATA = {
     { org: "UC Berkeley EECS16A/B", icon: "berkeley", role: "Information Devices & Systems · Teaching Assistant", period: "2019—2020" },
   ],
 
+  recognitions: [
+    { title: "Guaranteed Course Assistantship", icon: "stanford", detail: "Stanford CS · Top admitted M.S. fellowship", period: "2022" },
+    { title: "Outstanding GSI Award", icon: "berkeley", detail: "UC Berkeley · Top 10% of teaching staff", period: "2021", url: "https://gsi.berkeley.edu/programs-services/award-programs/ogsi/ogsi-2021/" },
+    { title: "Extraordinary Teaching in Extraordinary Times", icon: "berkeley", detail: "UC Berkeley Academic Senate", period: "2021", url: "https://engineering.berkeley.edu/news/2021/04/berkeley-engineers-win-extraordinary-teaching-in-extraordinary-times-awards/" },
+    { title: "CalHacks (4×) & HackMIT (2×)", icon: "trophy", detail: "ML, encryption & social-good prizes", period: "2019—2021", url: "https://devpost.com/firebolt55439" },
+    { title: "Garage Team Hero Award", icon: "microsoft", detail: "Microsoft Azure Communication Services", period: "2020" },
+    { title: "Edward Frank Kraft Prize", icon: "berkeley", detail: "UC Berkeley · Freshman honors & Dean’s List (4×)", period: "2019—2020", expandedOnly: true },
+    { title: "Regents’ & Chancellor’s Finalist", icon: "berkeley", detail: "UC Berkeley top undergraduate scholarship", period: "2018", expandedOnly: true },
+    { title: "National Economics Challenge", icon: "trophy", detail: "4th in nation · Televised finals on CNBC", period: "2017", expandedOnly: true },
+    { title: "USACO Gold Division", icon: "code", detail: "USA Computing Olympiad", period: "2016", expandedOnly: true },
+    { title: "1st Degree Black Belt", icon: "belt", detail: "Mixed martial arts", period: "2011", expandedOnly: true },
+  ],
+
   papers: [
     {
       id: "pronghorn-2024",
