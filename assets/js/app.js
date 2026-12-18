@@ -209,17 +209,27 @@
     const list = document.getElementById("papers-list");
     if (!list) return;
 
+    const PAPER_ICONS = {
+      pronghorn: BUILD_ICONS.pronghorn,
+      metalift: BUILD_ICONS.metalift,
+      groups: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="2.6"/><circle cx="16.2" cy="9.5" r="2.1"/><path d="M3.8 18.8c0-2.7 2.3-4.6 5.2-4.6s5.2 1.9 5.2 4.6"/><path d="M15.2 14.3c2.4.2 4.4 1.8 4.4 4.1"/></svg>`,
+      hotstart: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.8c.4 3.1-1.3 5-2.6 6.4-1.2 1.3-2.5 2.7-2.5 5.2a4.5 4.5 0 0 0 9 0c0-2.2-1.1-3.8-2.3-5.1-.3 1.4-1.1 2.2-2.2 2.4 1.2-2.5 1.7-5.5.6-8.9Z"/></svg>`,
+    };
+
     list.innerHTML = data.papers
       .map(
         (paper) => `
           <div class="row">
-            <div class="row-main">
-              <div class="row-title">
-                ${
-                  paper.doiUrl
-                    ? `<a href="${escapeHtml(paper.doiUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(paper.title)}</a>`
-                    : escapeHtml(paper.title)
-                }
+            <div class="row-main build-main">
+              <span class="build-icon" aria-hidden="true">${PAPER_ICONS[paper.icon] || ""}</span>
+              <div class="build-body">
+                <div class="row-title">
+                  ${
+                    paper.doiUrl
+                      ? `<a href="${escapeHtml(paper.doiUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(paper.title)}</a>`
+                      : escapeHtml(paper.title)
+                  }
+                </div>
               </div>
             </div>
             <div class="row-meta">

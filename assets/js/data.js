@@ -52,6 +52,7 @@ window.SITE_DATA = {
   papers: [
     {
       id: "pronghorn-2024",
+      icon: "pronghorn",
       title: "Pronghorn: Effective Checkpoint Orchestration for Serverless Hot-Starts",
       venue: "EuroSys ’24",
       note: "co-first",
@@ -66,6 +67,7 @@ window.SITE_DATA = {
     },
     {
       id: "metalift-2023",
+      icon: "metalift",
       title: "Building Code Transpilers for Domain-Specific Languages Using Program Synthesis",
       venue: "ECOOP ’23",
       note: null,
@@ -80,6 +82,7 @@ window.SITE_DATA = {
     },
     {
       id: "sigcse-2023",
+      icon: "groups",
       title: "Inclusive Study Group Formation At Scale",
       venue: "SIGCSE ’23",
       note: "co-first",
@@ -94,6 +97,7 @@ window.SITE_DATA = {
     },
     {
       id: "hotos-2021",
+      icon: "hotstart",
       title: "From Warm to Hot Starts: Leveraging Runtimes for the Serverless Era",
       venue: "HotOS ’21",
       note: null,
