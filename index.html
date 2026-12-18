@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sumer Kohli — Machine Learning Engineer &amp; Researcher</title>
+    <meta
+      name="description"
+      content="Sumer Kohli — machine learning engineer and researcher working on post-training RL, multimodal agents, and low-latency ML runtimes."
+    />
+    <meta name="author" content="Sumer Kohli" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://skohli.dev/" />
+    <meta property="og:site_name" content="Sumer Kohli" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Sumer Kohli — Machine Learning Engineer &amp; Researcher" />
+    <meta
+      property="og:description"
+      content="Sumer Kohli — machine learning engineer and researcher working on post-training RL, multimodal agents, and low-latency ML runtimes."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://skohli.dev/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sumer Kohli — Machine Learning Engineer &amp; Researcher" />
+    <meta
+      name="twitter:description"
+      content="Sumer Kohli — machine learning engineer and researcher working on post-training RL, multimodal agents, and low-latency ML runtimes."
+    />
+    <meta name="theme-color" content="#0e0e0e" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sumer Kohli",
+        "url": "https://skohli.dev/",
+        "jobTitle": "Machine Learning Engineer and Researcher",
+        "description": "Machine learning engineer and researcher in the Bay Area working on post-training RL, multimodal agents, and low-latency ML runtimes.",
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Stanford University"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "University of California, Berkeley"
+          }
+        ],
+        "sameAs": [
+          "https://github.com/firebolt55439",
+          "https://linkedin.com/in/sumerkohli"
+        ],
+        "knowsAbout": [
+          "Machine Learning",
+          "Reinforcement Learning",
+          "Multimodal Agents",
+          "ML Systems",
+          "Distributed Systems",
+          "Compilers"
+        ]
+      }
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e0e0e'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%23d99b52' stroke-opacity='0.6' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='25' font-weight='600' fill='%23f0efec'%3ESK%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var p = params.get("theme");
+          var s = localStorage.getItem("sk-theme");
+          var theme = p === "light" || p === "dark" ? p : s === "light" || s === "dark" ? s : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "light" ? "#f9f8f6" : "#0e0e0e");
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <h1 class="site-name"><a href="#top">Sumer Kohli</a></h1>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#timeline">Timeline</a>
+          <a href="#papers">Papers</a>
+          <a href="#projects">Projects</a>
+          <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle theme">light</button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="top" class="intro">
+          <div id="bio" class="bio">
+            <p>Machine learning engineer and researcher in the Bay Area working on post-training RL, multimodal agents, and low-latency ML runtimes.</p>
+            <p>Most recently led <strong>Digital Optimus</strong> (Tesla × xAI) and the <strong>Optimus ML runtime</strong> at Tesla Autopilot. Earlier, helped build <strong>alphaXiv</strong> at Stanford AI Lab and researched systems and program synthesis at UC Berkeley’s SkyLab and RISELab. Outside of work, I enjoy building side projects and the occasional hackathon.</p>
+          </div>
+          <div id="contact-row" class="contact-row"></div>
+        </section>
+
+        <section id="timeline" class="section">
+          <h2 class="section-heading">Timeline</h2>
+          <div id="timeline-list" class="list"></div>
+        </section>
+
+        <section id="papers" class="section">
+          <h2 class="section-heading">Papers</h2>
+          <div id="papers-list" class="list"></div>
+        </section>
+
+        <section id="projects" class="section">
+          <h2 class="section-heading">Selected Builds</h2>
+          <div id="highlights-list" class="list"></div>
+        </section>
+
+        <section id="open-source" class="section">
+          <div class="section-head-row">
+            <h2 class="section-heading">Open Source</h2>
+            <span id="repo-status" class="mono-muted">loading…</span>
+          </div>
+
+          <div class="filter-bar">
+            <input
+              type="search"
+              id="repo-filter"
+              class="filter-input"
+              placeholder="/ filter"
+              aria-label="Filter open-source repositories"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <div id="lang-tabs" class="lang-tabs" role="group" aria-label="Filter by language"></div>
+          </div>
+
+          <div id="repo-list" class="list repo-list"></div>
+          <p id="repo-empty" class="mono-muted empty-msg" hidden>no matching repositories</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span class="mono-muted">skohli.dev</span>
+        <span class="mono-muted key-hints">
+          <span><kbd>t</kbd> theme</span>
+          <span><kbd>c</kbd> email</span>
+          <span><kbd>/</kbd> filter</span>
+        </span>
+      </footer>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
