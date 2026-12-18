@@ -12,6 +12,7 @@
     repos: [],
     activeLang: "all",
     query: "",
+    timelineExpanded: false,
   };
 
   function escapeHtml(value) {
@@ -146,13 +147,27 @@
     microsoft: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8.3" height="8.3"/><rect x="12.7" y="3" width="8.3" height="8.3"/><rect x="3" y="12.7" width="8.3" height="8.3"/><rect x="12.7" y="12.7" width="8.3" height="8.3"/></svg>`,
     llnl: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9.2" ry="3.8"/><ellipse cx="12" cy="12" rx="9.2" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.2" ry="3.8" transform="rotate(120 12 12)"/></svg>`,
     nutanix: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M2.8 5.2h4.1l5.1 5.1 5.1-5.1h4.1l-7.1 6.8 7.1 6.8h-4.1L12 13.7l-5.1 5.1H2.8L9.9 12 2.8 5.2Z"/></svg>`,
+    alphaxiv: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.2 6.8c-1.4 3.4-3.1 6.8-5.1 9.2-1.4 1.6-2.9 2.4-4.7 2.4-2.8 0-4.8-2.3-4.8-5.6 0-3.5 2.2-6 5.2-6 2.1 0 3.7 1.3 4.8 4.4l1.1 3.2c.6 1.8 1.5 3.1 2.7 3.8"/></svg>`,
+    skylab: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.2 18.2H7.1a4.1 4.1 0 0 1-.8-8.1A5.2 5.2 0 0 1 16.5 8.8a3.8 3.8 0 0 1 .7 9.4Z"/><path d="M4.5 6.8A9 9 0 0 1 12 3.4a9 9 0 0 1 5.2 1.6"/></svg>`,
+    riselab: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="4" y="14" width="3.5" height="6.5" rx="0.8"/><rect x="10.25" y="9.5" width="3.5" height="11" rx="0.8"/><rect x="16.5" y="4.5" width="3.5" height="16" rx="0.8"/></svg>`,
+    launchpad: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.2c3-.8 5.2-.8 5.2-.8s0 2.2-.8 5.2c-.8 2.9-3.1 5.6-6.2 7.8l-4.9-4.9c2.2-3.1 4.9-5.4 7.7-6.3Z"/><path d="m7.8 11.3-3.5.7 2.2 2.2"/><path d="m12.7 16.2-.7 3.5-2.2-2.2"/><circle cx="14.6" cy="9.4" r="1.4" fill="currentColor" stroke="none"/></svg>`,
+    harker: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.8 5.6v6.2c0 4.6 3.1 8 7.2 9.4 4.1-1.4 7.2-4.8 7.2-9.4V5.6L12 2.8Z"/><path d="M12 7v8.5M8.5 11.2h7"/></svg>`,
   };
 
   function renderTimeline() {
     const list = document.getElementById("timeline-list");
+    const toggle = document.getElementById("timeline-toggle");
     if (!list || !data.timeline) return;
 
-    list.innerHTML = data.timeline
+    const extraCount = data.timeline.filter((i) => i.expandedOnly).length;
+    if (toggle) {
+      toggle.textContent = state.timelineExpanded ? "compact" : `expand (+${extraCount})`;
+      toggle.setAttribute("aria-expanded", String(state.timelineExpanded));
+    }
+
+    const visible = data.timeline.filter((i) => state.timelineExpanded || !i.expandedOnly);
+
+    list.innerHTML = visible
       .map(
         (item) => `
           <div class="timeline-row">
@@ -584,6 +599,14 @@
     const themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
 
+    const timelineToggle = document.getElementById("timeline-toggle");
+    if (timelineToggle) {
+      timelineToggle.addEventListener("click", () => {
+        state.timelineExpanded = !state.timelineExpanded;
+        renderTimeline();
+      });
+    }
+
     const filterInput = document.getElementById("repo-filter");
     if (filterInput) {
       filterInput.addEventListener("input", (e) => {
@@ -624,6 +647,12 @@
   }
 
   function init() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("timeline") === "all") state.timelineExpanded = true;
+    } catch {
+      // Ignore URL parsing issues
+    }
     applyTheme(getTheme(), false);
     renderIntro();
     renderTimeline();

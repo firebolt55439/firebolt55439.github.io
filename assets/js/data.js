@@ -21,14 +21,20 @@ window.SITE_DATA = {
 
   timeline: [
     { org: "Tesla Autopilot", icon: "tesla", role: "Autopilot Manager, Senior Staff Autopilot ML Engineer", period: "2024—2026" },
+    { org: "Stanford AI Lab", icon: "alphaxiv", role: "Research Engineer · alphaXiv", period: "2023—2024", expandedOnly: true },
     { org: "Stanford University", icon: "stanford", role: "M.S., Computer Science", tip: "Focus: Machine Learning Systems", period: "2022—2024" },
+    { org: "Berkeley SkyLab", icon: "skylab", role: "Research Assistant · Serverless Systems", period: "2020—2024", expandedOnly: true },
     { org: "Tesla Autopilot", icon: "tesla", role: "Autopilot Engineer Intern", period: "2023" },
     { org: "Databricks", icon: "databricks", role: "Software Engineer Intern", period: "2023" },
+    { org: "Berkeley RISELab", icon: "riselab", role: "Research Assistant · Program Synthesis", period: "2021—2023", expandedOnly: true },
     { org: "Roblox", icon: "roblox", role: "Software Engineer Intern", period: "2022" },
     { org: "UC Berkeley", icon: "berkeley", role: "B.S., Electrical Engineering & Computer Sciences", tip: "Focus: Distributed Systems · summa cum laude", period: "2018—2022" },
+    { org: "UC Berkeley Engineering", icon: "berkeley", role: "Research Assistant · Group Formation", period: "2020—2022", expandedOnly: true },
     { org: "Citadel", icon: "citadel", role: "Software Engineer Intern", period: "2021" },
     { org: "Microsoft", icon: "microsoft", role: "Software Engineer Intern", period: "2020" },
     { org: "Lawrence Livermore National Lab", icon: "llnl", role: "Computational Scholar Intern", period: "2019" },
+    { org: "Cal Launchpad", icon: "launchpad", role: "Machine Learning Developer", period: "2018—2019", expandedOnly: true },
+    { org: "The Harker School", icon: "harker", role: "High School", period: "2014—2018", expandedOnly: true },
     { org: "Nutanix", icon: "nutanix", role: "Software Engineer Intern", period: "2015, 2017" },
   ],
 
