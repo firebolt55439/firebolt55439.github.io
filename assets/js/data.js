@@ -13,14 +13,14 @@ window.SITE_DATA = {
     scholarUrl: "https://scholar.google.com/citations?user=7U3OrQEAAAAJ",
     alphaxivUrl: "https://www.alphaxiv.org",
     bio: [
-      "ML engineering & research manager leading teams building computer-use agents, post-training RL, and ML runtimes.",
-      "Started in systems and ML research—helping build **alphaXiv** at Stanford and publishing at UC Berkeley—before leading **Digital Optimus** (Tesla × xAI) and the **Optimus ML runtime** at Tesla Autopilot. Outside of work, enjoys building side projects and the occasional hackathon.",
+      "ML manager and researcher working on multimodal and computer-use agents, post-training RL, and ML runtimes.",
+      "Most recently led **Digital Optimus** (Tesla × xAI) and the **Optimus ML runtime** at Tesla Autopilot. Earlier, helped build **alphaXiv** at Stanford and researched systems at UC Berkeley. Outside of work, enjoys building side projects and the occasional hackathon.",
     ],
     digitalOptimusTip: "née Macrohard, also known as Groktimus and Digimus",
   },
 
   timeline: [
-    { org: "Tesla × xAI", icon: "tesla", role: "Autopilot Manager, Senior Staff ML Engineer", period: "2024—2026" },
+    { org: "Tesla × xAI", icons: ["tesla", "xai"], role: "Autopilot Manager, Senior Staff ML Engineer", period: "2024—2026" },
     { org: "Stanford AI Lab", icon: "alphaxiv", role: "Research Engineer · alphaXiv", period: "2023—2024" },
     { org: "Stanford University", icon: "stanford", role: "M.S., Computer Science", tip: "Focus: Machine Learning Systems", period: "2022—2024" },
     { org: "Berkeley SkyLab", icon: "skylab", role: "Research Assistant · Serverless Systems", period: "2020—2024" },

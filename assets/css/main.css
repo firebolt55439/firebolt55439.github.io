@@ -501,6 +501,11 @@ strong {
   transition: color 0.15s ease;
 }
 
+.timeline-icon-pair {
+  width: auto;
+  gap: 4px;
+}
+
 .timeline-row:hover .timeline-icon {
   color: var(--text);
 }

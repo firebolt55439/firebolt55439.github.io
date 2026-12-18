@@ -141,6 +141,7 @@
 
   const TIMELINE_ICONS = {
     tesla: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 5.4c3.4 0 6.8.5 9.7 1.7l-.5-1.4C18.3 4.3 15.2 3.8 12 3.8s-6.3.5-9.2 1.9l-.5 1.4C5.2 5.9 8.6 5.4 12 5.4Z"/><path d="M12 22.1 9.4 7.7c-2 .1-4.1.4-6 1.2l1.2 1.9c1.2-.5 2.4-.7 3.6-.7l3.8 12Zm0 0 2.6-14.4c2 .1 4.1.4 6 1.2l-1.2 1.9c-1.2-.5-2.4-.7-3.6-.7l-3.8 12Z"/><path d="M9.4 7.7 12 9.8l2.6-2.1c-.8-.1-1.7-.2-2.6-.2s-1.8.1-2.6.2Z"/></svg>`,
+    xai: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3.8 9.2h3.1l2.8 4.1-1.5 2.2-4.4-6.3Z"/><path d="M16.8 3.2h3.1L8.2 20.8H5.1L16.8 3.2Z"/><path d="M17.1 10.8h2.8v10h-2.8v-10Z"/></svg>`,
     stanford: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.2 6.8 8.4h2.5L5.7 13.4h2.7L4.9 18.2h6V22h2.2v-3.8h6l-3.5-4.8h2.7l-3.6-5h2.5L12 2.2Z"/></svg>`,
     databricks: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.3 3 7.4l9 5.1 9-5.1-9-5.1Zm0 8.5L4.5 6.6 3 7.4v2.3l9 5.1 9-5.1V7.4l-1.5-.8-7.5 4.2Zm0 4.5-7.5-4.2L3 12v2.3l9 5.1 9-5.1V12l-1.5-.9-7.5 4.2Z"/></svg>`,
     roblox: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M6.4 2.5 21.5 6.4l-3.9 15.1L2.5 17.6 6.4 2.5Zm4.6 7.3-1.2 4.6 4.6 1.2 1.2-4.6-4.6-1.2Z"/></svg>`,
@@ -185,11 +186,14 @@
         const animAttrs = isNew
           ? ` class="timeline-row is-newly-expanded" style="--delay:${addedIdx++ * 28}ms"`
           : ` class="timeline-row"`;
+        const iconKeys = Array.isArray(item.icons) ? item.icons : item.icon ? [item.icon] : [];
+        const iconMarkup = iconKeys.map((k) => TIMELINE_ICONS[k] || "").join("");
+        const iconClass = iconKeys.length > 1 ? "timeline-icon timeline-icon-pair" : "timeline-icon";
         return `
           <div${animAttrs}>
             <div class="timeline-left">
               <span class="timeline-head">
-                <span class="timeline-icon" aria-hidden="true">${TIMELINE_ICONS[item.icon] || ""}</span>
+                <span class="${iconClass}" aria-hidden="true">${iconMarkup}</span>
                 <span class="timeline-org">${escapeHtml(item.org)}</span>
               </span>
               <span class="timeline-role">${
