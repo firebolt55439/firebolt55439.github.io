@@ -295,6 +295,45 @@
     });
   }
 
+  const REPO_ICONS = {
+    terminal: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7.5 10 3 2.5-3 2.5"/><path d="M12.5 15h4"/></svg>`,
+    katana: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5c-4.5 1.8-8.2 5.4-11.2 10.2"/><path d="m7.2 11.8 5 5"/><path d="M8.8 14.2 3.8 19.2"/><path d="m4.8 20.2-1-1"/></svg>`,
+    airplay: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-1"/><polygon points="12 14.5 17 20.5 7 20.5 12 14.5" fill="currentColor" stroke="none"/></svg>`,
+    workers: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2.3"/><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="18" r="2.3"/><path d="M12 7.8v4.2"/><path d="M12 12 6 15.7"/><path d="m12 12 6 3.7"/></svg>`,
+    svm: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4"/><circle cx="7.5" cy="7.5" r="2" fill="currentColor" stroke="none"/><circle cx="16.5" cy="16.5" r="2" fill="currentColor" stroke="none"/><path d="M4 13.5 13.5 4" stroke-dasharray="2 2.2" stroke-width="1.4"/><path d="M10.5 20 20 10.5" stroke-dasharray="2 2.2" stroke-width="1.4"/></svg>`,
+    cloud: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a4.5 4.5 0 0 1-.8-8.9A5.5 5.5 0 0 1 16.9 8.5 4.2 4.2 0 0 1 17.5 19Z"/></svg>`,
+    maze: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M8.5 3.5v7h7v-3"/><path d="M3.5 14.5h9v6"/><path d="M16.5 14.5h4"/></svg>`,
+    radar: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>`,
+    protocol: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="2.2"/><circle cx="18.5" cy="6.5" r="2.2"/><circle cx="18.5" cy="17.5" r="2.2"/><path d="M7.6 11.1 16.4 7.4"/><path d="m7.6 12.9 8.8 3.7"/></svg>`,
+    film: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/></svg>`,
+    spark: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.4 9.6 21.5 12l-7.1 2.4L12 21.5l-2.4-7.1L2.5 12l7.1-2.4L12 2.5Z"/></svg>`,
+    phone: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2"/><path d="M10.5 18h3"/></svg>`,
+    fallback: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>`,
+  };
+
+  function getRepoIcon(rawName) {
+    const map = {
+      "language-compiler": BUILD_ICONS.hare,
+      "sce-chess": BUILD_ICONS.chess,
+      "symbolic-differentiator": BUILD_ICONS.diff,
+      "firebolt55439.github.io": REPO_ICONS.terminal,
+      katana: REPO_ICONS.katana,
+      libairplay: REPO_ICONS.airplay,
+      "airplay-hangman": REPO_ICONS.airplay,
+      Subworkers: REPO_ICONS.workers,
+      svm: REPO_ICONS.svm,
+      CloudyTabs: REPO_ICONS.cloud,
+      "maze-generator": REPO_ICONS.maze,
+      "battleboat-online": REPO_ICONS.radar,
+      "PHP-Battleship": REPO_ICONS.radar,
+      "Diep.io-Protocol": REPO_ICONS.protocol,
+      gomovies: REPO_ICONS.film,
+      "trivia-oracle": REPO_ICONS.spark,
+      "ios-hangman": REPO_ICONS.phone,
+    };
+    return map[rawName] || REPO_ICONS.fallback;
+  }
+
   function renderRepoList() {
     const list = document.getElementById("repo-list");
     const empty = document.getElementById("repo-empty");
@@ -324,7 +363,10 @@
         (r) => `
           <div class="repo-row">
             <div class="repo-left">
-              <a class="repo-name" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.name)}</a>
+              <span class="repo-head">
+                <span class="repo-icon" aria-hidden="true">${getRepoIcon(r.rawName)}</span>
+                <a class="repo-name" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.name)}</a>
+              </span>
               ${r.description ? `<span class="repo-desc">${escapeHtml(r.description)}</span>` : ""}
             </div>
             <div class="repo-right">
