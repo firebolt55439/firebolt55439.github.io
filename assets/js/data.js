@@ -175,6 +175,14 @@ window.SITE_DATA = {
       url: "https://github.com/firebolt55439/sce-chess",
     },
     {
+      name: "Symbolic Differentiator",
+      icon: "diff",
+      description: "In-browser Scheme CAS computing higher-order mixed partial & implicit derivatives via AST constant folding and algebraic simplification.",
+      meta: "Scheme / JS",
+      url: "https://symbolic-differentiator.firebaseapp.com",
+      codeUrl: "https://github.com/firebolt55439/symbolic-differentiator",
+    },
+    {
       name: "DreamRL",
       icon: "dreamrl",
       description: "World-model RL agent (CNN-VAE → MDN-RNN → CMA-ES) trained on OpenAI Gym CarRacing-v0.",
@@ -187,15 +195,6 @@ window.SITE_DATA = {
       description: "LLVM-based optimizing compiler for a custom OOP language with C/C++ ABI compatibility and multithreading.",
       meta: "C++ / LLVM",
       url: "https://github.com/firebolt55439/language-compiler",
-      expandedOnly: true,
-    },
-    {
-      name: "Symbolic Differentiator",
-      icon: "diff",
-      description: "In-browser Scheme CAS computing higher-order mixed partial & implicit derivatives via AST constant folding and algebraic simplification.",
-      meta: "Scheme / JS",
-      url: "https://symbolic-differentiator.firebaseapp.com",
-      codeUrl: "https://github.com/firebolt55439/symbolic-differentiator",
       expandedOnly: true,
     },
     {
