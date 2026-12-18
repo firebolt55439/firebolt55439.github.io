@@ -6,7 +6,7 @@ Guidelines for agents and contributors working on `skohli.dev` (`firebolt55439.g
 
 Zero-build static site hosted directly on GitHub Pages (`legacy` mode from `master` at `/`, with `.nojekyll` and `CNAME` → `skohli.dev`). No bundler, no Jekyll, no npm build step.
 
-- `index.html` — Semantic shell, theme bootstrap (`?theme=light|dark` → `localStorage` → `dark`), Open Graph / Twitter Card tags, `schema.org/Person` JSON-LD, and static `<p>` bio fallback for non-JS crawlers.
+- `index.html` — Semantic shell, theme bootstrap (`?theme=light|dark` → `localStorage` → `dark`), Open Graph / Twitter Card tags (`assets/img/og-card.png`), `rel="me"` links, `schema.org` `@graph` JSON-LD (`WebSite` / `ProfilePage` / `Person`), and static HTML fallback copy (`#bio`, `#contact-row`, and compact lists) for first-wave crawlers.
 - `assets/css/main.css` — Single-column (`max-width: 680px`) editorial stylesheet with dark and light CSS custom properties, hairline lists, inline tooltips (`.easter-tip`), and collapsible archives drawer.
 - `assets/js/data.js` — Single source of truth (`window.SITE_DATA`) for profile, bio, `timeline`, `teachingAwards`, `teaching`, `recognitions`, `papers`, `highlights` (Selected Builds), `repoOverrides`, `fallbackRepos`, and `forbiddenArchives`.
 - `assets/js/app.js` — Rendering, inline monochrome SVG icon maps (`TIMELINE_ICONS`, `BUILD_ICONS`, `REPO_ICONS`), live GitHub REST API sync (30-min `localStorage` cache + `fallbackRepos`), inline clipboard feedback, and keyboard shortcuts (`t` theme, `c` email, `/` filter).
@@ -26,7 +26,7 @@ Zero-build static site hosted directly on GitHub Pages (`legacy` mode from `mast
 
 ## Content & Privacy Rules
 
-- **Keep static HTML in sync:** When editing `profile.bio` in `assets/js/data.js`, update the static `<p>` tags inside `#bio` in `index.html` and meta/JSON-LD descriptions so crawlers and users see identical copy.
+- **Keep static HTML in sync:** When editing `profile.bio` or compact rows in `assets/js/data.js`, update the static fallback markup in `index.html` (`#bio`, `#contact-row`, `#timeline-list`, `#papers-list`, `#teaching-list`, `#recognitions-list`, `#highlights-list`) and meta/JSON-LD descriptions so crawlers and users see identical copy.
 - **No CV/Resume/Transcript links:** Never add links to PDFs; keep `CV available by request` text-only. Do not copy newer resumes into the repo, and never publish phone numbers or street addresses. (Legacy PDFs remain unlinked in `assets/`.)
 - **Repo exclusions:** `normalizeRepos()` in `assets/js/app.js` and `repoOverrides` in `assets/js/data.js` match case-insensitively and exclude forks, `cors-proxy-heroku`, `hackmit2021`, `audiocatcher`, and anything matching `fanfic`. Keep these excluded.
 - **Forbidden Archives curation:** Only include wholesome/funny childhood side projects in `forbiddenArchives.items` (`2012—2017`). Exclude fanfic, security-exploit scripts, and folders containing third-party/school names. Keep collapsed by default (`hidden`).

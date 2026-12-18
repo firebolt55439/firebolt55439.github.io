@@ -126,9 +126,9 @@
           <a class="text-link" href="mailto:${escapeHtml(profile.email)}">${escapeHtml(profile.email)}</a>
           <button type="button" class="inline-action" id="copy-email-btn">[copy]</button>
         </span>
-        <a class="text-link" href="${escapeHtml(profile.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a class="text-link" href="${escapeHtml(profile.linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a class="text-link" href="${escapeHtml(profile.scholarUrl)}" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+        <a class="text-link" href="${escapeHtml(profile.githubUrl)}" target="_blank" rel="me noopener noreferrer">GitHub ↗</a>
+        <a class="text-link" href="${escapeHtml(profile.linkedinUrl)}" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a>
+        <a class="text-link" href="${escapeHtml(profile.scholarUrl)}" target="_blank" rel="me noopener noreferrer">Scholar ↗</a>
         <span class="cv-note">CV available by request</span>
       `;
       const copyBtn = document.getElementById("copy-email-btn");
