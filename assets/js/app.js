@@ -202,10 +202,10 @@
           ? ` tabindex="0" role="button" aria-expanded="${isOpen}" data-detail-key="${escapeHtml(item.org)}"`
           : "";
         const teaserHtml = hasDetails
-          ? `<div class="timeline-teaser"${isOpen ? " hidden" : ""}><span class="timeline-caret" aria-hidden="true">▸</span><span>${escapeHtml(item.teaser || "details")}</span></div>`
+          ? `<div class="timeline-teaser"${isOpen ? " hidden" : ""}><span class="timeline-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M3.5 2 9.5 6 3.5 10Z"/></svg></span><span>${escapeHtml(item.teaser || "details")}</span></div>`
           : "";
         const detailsHtml = hasDetails
-          ? `<div class="timeline-details"${isOpen ? "" : " hidden"}><span class="timeline-details-caret" aria-hidden="true">▾</span>${item.details
+          ? `<div class="timeline-details"${isOpen ? "" : " hidden"}><span class="timeline-details-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M2 3.5h8L6 9.5Z"/></svg></span>${item.details
               .map((d) => {
                 const body = Array.isArray(d.lines)
                   ? d.lines.map((line) => escapeHtml(line)).join("<br>")
